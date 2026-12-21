@@ -33,7 +33,6 @@
     .seg button.on { background: var(--accent); color: var(--accent-ink); }
     .btn { border: 1px solid var(--line); background: var(--surface2); color: var(--ink); border-radius: 10px; padding: 8px 13px; font: 600 13px var(--f-body); cursor: pointer; }
     .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-    .btn.ghost { background: transparent; color: var(--accent); }
     .btn.danger { color: var(--bad); border-color: rgba(179,38,30,0.35); }
     .tabs { display: flex; gap: 6px; border-bottom: 1px solid var(--line); margin: 18px 0 16px; overflow-x: auto; }
     .tabs button { border: 0; border-bottom: 3px solid transparent; background: none; color: var(--muted); font: 700 15px var(--f-display); padding: 10px 14px; cursor: pointer; white-space: nowrap; }
@@ -61,7 +60,7 @@
     .day { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin-bottom: 12px; }
     .day h3 { padding: 11px 15px; background: var(--surface2); font-size: 1rem; }
     .meal { border-top: 1px solid var(--line); }
-    .meal summary { display: grid; grid-template-columns: 92px 1fr auto; gap: 10px; padding: 11px 15px; cursor: pointer; list-style: none; align-items: center; }
+    .meal summary { display: grid; grid-template-columns: 105px 1fr auto; gap: 10px; padding: 11px 15px; cursor: pointer; list-style: none; align-items: center; }
     .mtag { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--accent); }
     .mcost { font-family: var(--f-mono); font-size: 13px; color: var(--muted); }
     .mbody { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; padding: 12px 15px 16px; }
@@ -105,35 +104,35 @@
     <header class="top">
       <div>
         <h1>Smart<span>Koszyk</span> × Jadłospis</h1>
-        <p class="tag-line" id="meta-line">Единый планировщик меню, каталог цен (Biedronka / Lidl / Auchan), акции и корзина.</p>
+        <p class="tag-line" data-i18n="meta"></p>
       </div>
       <div class="top-actions">
         <div class="seg" id="lang-seg">
-          <button type="button" data-lang="pl" class="on">PL</button>
+          <button type="button" data-lang="pl">PL</button>
           <button type="button" data-lang="en">EN</button>
           <button type="button" data-lang="uk">UK</button>
           <button type="button" data-lang="ru">RU</button>
         </div>
-        <button type="button" class="btn" id="theme-btn">Тема</button>
-        <button type="button" class="btn" id="sync-btn">↻ prices.json</button>
+        <button type="button" class="btn" id="theme-btn" data-i18n="theme"></button>
+        <button type="button" class="btn" id="sync-btn" data-i18n="sync"></button>
       </div>
     </header>
 
     <nav class="tabs" id="main-tabs">
-      <button type="button" data-tab="planner" class="on">Планировщик меню</button>
-      <button type="button" data-tab="catalog">Каталог цен <small id="catalog-count">0</small></button>
-      <button type="button" data-tab="recipes">Рецепты (дни и люди)</button>
-      <button type="button" data-tab="deals">Промо / Скидки <small id="deals-count">0</small></button>
+      <button type="button" data-tab="planner" class="on" data-i18n="tab_planner"></button>
+      <button type="button" data-tab="catalog"><span data-i18n="tab_catalog"></span> <small id="catalog-count">0</small></button>
+      <button type="button" data-tab="recipes" data-i18n="tab_recipes"></button>
+      <button type="button" data-tab="deals"><span data-i18n="tab_deals"></span> <small id="deals-count">0</small></button>
     </nav>
 
     <section id="tab-planner" class="layout">
       <form class="panel" id="planner-form">
-        <h2>Настройки меню</h2>
+        <h2 data-i18n="settings"></h2>
         <div class="grid2">
-          <div class="field"><label>Бюджет (zł)</label><input type="number" id="p-budget" value="250" min="10" step="10" /></div>
-          <div class="field"><label>Дней</label><input type="number" id="p-days" value="5" min="1" max="14" /></div>
-          <div class="field"><label>Людей</label><input type="number" id="p-people" value="2" min="1" max="6" /></div>
-          <div class="field"><label>Магазин</label>
+          <div class="field"><label data-i18n="budget"></label><input type="number" id="p-budget" value="250" min="10" step="10" /></div>
+          <div class="field"><label data-i18n="days"></label><input type="number" id="p-days" value="5" min="1" max="14" /></div>
+          <div class="field"><label data-i18n="people"></label><input type="number" id="p-people" value="2" min="1" max="6" /></div>
+          <div class="field"><label data-i18n="store"></label>
             <select id="p-store">
               <option value="biedronka">Biedronka</option>
               <option value="lidl">Lidl</option>
@@ -142,19 +141,19 @@
           </div>
         </div>
         <div class="field">
-          <label>Аллергии / исключения</label>
+          <label data-i18n="allergies"></label>
           <div class="chips" id="allergen-chips"></div>
-          <input type="text" id="p-custom-ex" placeholder="Своё исключение (напр. seler, soja)" />
+          <input type="text" id="p-custom-ex" data-i18n-ph="custom_ex" />
         </div>
         <div class="chips">
-          <label class="chip"><input type="checkbox" id="p-simple" checked /> Простые блюда</label>
-          <label class="chip"><input type="checkbox" id="p-nopeel" /> Без долгой чистки</label>
+          <label class="chip"><input type="checkbox" id="p-simple" checked /> <span data-i18n="simple"></span></label>
+          <label class="chip"><input type="checkbox" id="p-nopeel" /> <span data-i18n="nopeel"></span></label>
         </div>
         <div class="field">
-          <label>Уже есть дома (не попадёт в список)</label>
+          <label data-i18n="pantry"></label>
           <div class="chips" id="pantry-chips"></div>
         </div>
-        <button type="submit" class="btn primary">Собрать меню и список</button>
+        <button type="submit" class="btn primary" data-i18n="build_btn"></button>
       </form>
       <div id="planner-results"></div>
     </section>
@@ -162,21 +161,21 @@
     <section id="tab-catalog" hidden>
       <div class="panel" style="margin-bottom:14px;">
         <div class="grid2">
-          <input type="search" id="c-search" placeholder="Поиск товара (молоко, помидоры, Milka)..." />
+          <input type="search" id="c-search" data-i18n-ph="search" />
           <select id="c-cat">
-            <option value="all">Все категории</option>
-            <option value="vegetables">Овощи</option>
-            <option value="fruits">Фрукты</option>
-            <option value="dairy">Молочка</option>
-            <option value="sweets">Сладкое</option>
-            <option value="ready_meals">Готовые блюда</option>
+            <option value="all" data-i18n="cat_all"></option>
+            <option value="vegetables" data-i18n="cat_veg"></option>
+            <option value="fruits" data-i18n="cat_fruits"></option>
+            <option value="dairy" data-i18n="cat_dairy"></option>
+            <option value="sweets" data-i18n="cat_sweets"></option>
+            <option value="ready_meals" data-i18n="cat_ready"></option>
           </select>
           <select id="c-sort">
-            <option value="default">Порядок каталога</option>
-            <option value="min_asc">Сначала дешевле</option>
-            <option value="name_asc">По алфавиту</option>
+            <option value="default" data-i18n="sort_def"></option>
+            <option value="min_asc" data-i18n="sort_min"></option>
+            <option value="name_asc" data-i18n="sort_name"></option>
           </select>
-          <label class="chip" style="justify-content:center;"><input type="checkbox" id="c-promos" /> Только акции</label>
+          <label class="chip" style="justify-content:center;"><input type="checkbox" id="c-promos" /> <span data-i18n="only_promos"></span></label>
         </div>
       </div>
       <div id="catalog-root"></div>
@@ -185,9 +184,9 @@
     <section id="tab-recipes" hidden>
       <div class="panel" style="margin-bottom:14px;">
         <div class="grid2">
-          <div class="field"><label>Людей</label><select id="r-people"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option></select></div>
-          <div class="field"><label>Дней</label><select id="r-days"><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option><option value="5">5</option><option value="7">7</option></select></div>
-          <div class="field"><label>Бюджет на период (zł)</label><input type="number" id="r-budget" placeholder="напр. 120" min="5" step="1" /></div>
+          <div class="field"><label data-i18n="people"></label><select id="r-people"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option></select></div>
+          <div class="field"><label data-i18n="days"></label><select id="r-days"><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option><option value="5">5</option><option value="7">7</option></select></div>
+          <div class="field"><label data-i18n="budget"></label><input type="number" id="r-budget" placeholder="120" min="5" step="1" /></div>
           <div class="field" style="justify-content:flex-end;"><span class="hint" id="r-daily-hint"></span></div>
         </div>
       </div>
@@ -197,18 +196,18 @@
     <section id="tab-deals" hidden>
       <div class="layout">
         <form class="panel" id="deal-form">
-          <h2>Добавить промо / скидку</h2>
-          <div class="field"><label>Товар из каталога</label><select id="d-key"></select></div>
+          <h2 data-i18n="add_deal"></h2>
+          <div class="field"><label data-i18n="product"></label><select id="d-key"></select></div>
           <div class="grid2">
-            <div class="field"><label>Магазин</label><select id="d-store"><option value="biedronka">Biedronka</option><option value="lidl">Lidl</option><option value="auchan">Auchan</option></select></div>
-            <div class="field"><label>Цена по акции (zł)</label><input type="number" id="d-price" step="0.01" min="0.01" required /></div>
+            <div class="field"><label data-i18n="store"></label><select id="d-store"><option value="biedronka">Biedronka</option><option value="lidl">Lidl</option><option value="auchan">Auchan</option></select></div>
+            <div class="field"><label data-i18n="promo_price"></label><input type="number" id="d-price" step="0.01" min="0.01" required /></div>
           </div>
-          <div class="field"><label>Правило (опционально)</label><input type="text" id="d-rule" placeholder="напр. при покупке 2 шт." /></div>
-          <button type="submit" class="btn primary">Сохранить акцию</button>
+          <div class="field"><label data-i18n="rule"></label><input type="text" id="d-rule" /></div>
+          <button type="submit" class="btn primary" data-i18n="save_deal"></button>
         </form>
         <div class="panel">
-          <h2>Активные акции</h2>
-          <div id="deals-list" class="hint">Нет акций</div>
+          <h2 data-i18n="active_deals"></h2>
+          <div id="deals-list" class="hint"></div>
         </div>
       </div>
     </section>
@@ -217,19 +216,19 @@
   <div class="cart-bar">
     <div class="cart-inner">
       <div>
-        <div id="cart-best" style="font-weight:700;color:var(--accent);">Корзина пуста</div>
-        <div id="cart-totals" class="hint">Добавьте товары или ингредиенты рецептов</div>
+        <div id="cart-best" style="font-weight:700;color:var(--accent);"></div>
+        <div id="cart-totals" class="hint"></div>
       </div>
-      <button type="button" class="btn primary" id="open-cart-btn">Корзина (0)</button>
+      <button type="button" class="btn primary" id="open-cart-btn"></button>
     </div>
   </div>
 
   <div class="modal-bg" id="cart-modal">
     <div class="modal">
-      <div class="modal-h"><strong>Корзина и умный сплит</strong><button type="button" class="btn" id="close-cart-btn">Закрыть</button></div>
+      <div class="modal-h"><strong data-i18n="modal_title"></strong><button type="button" class="btn" id="close-cart-btn" data-i18n="close"></button></div>
       <div class="modal-b">
         <form id="custom-item-form" class="grid2" style="grid-template-columns:2fr 1fr 1fr 1fr auto;">
-          <input type="text" id="ci-name" placeholder="Свой товар" required />
+          <input type="text" id="ci-name" data-i18n-ph="custom_name" required />
           <input type="number" step="0.01" id="ci-b" placeholder="Biedr." />
           <input type="number" step="0.01" id="ci-l" placeholder="Lidl" />
           <input type="number" step="0.01" id="ci-a" placeholder="Auchan" />
@@ -240,8 +239,8 @@
       </div>
       <div class="modal-f">
         <div style="display:flex;gap:8px;">
-          <button type="button" class="btn danger" id="clear-cart-btn">Очистить</button>
-          <button type="button" class="btn" id="copy-cart-btn">Копировать список</button>
+          <button type="button" class="btn danger" id="clear-cart-btn" data-i18n="clear"></button>
+          <button type="button" class="btn" id="copy-cart-btn" data-i18n="copy"></button>
         </div>
         <div id="modal-best" class="hint"></div>
       </div>
@@ -256,20 +255,25 @@
     const STORE_NAMES = { biedronka: "Biedronka", lidl: "Lidl", auchan: "Auchan" };
     const ALLERGENS = ["gluten", "lactose", "nuts", "eggs", "fish", "seafood"];
     const PANTRY_KEYS = ["potatoes", "onion", "carrot", "eggs_10", "milk", "butter", "cheese_gouda"];
+    const I18N = {"pl": {"meta": "Jeden planer menu, katalog cen (Biedronka / Lidl / Auchan), promocje i koszyk.", "theme": "Motyw", "sync": "↻ prices.json", "tab_planner": "Planer menu", "tab_catalog": "Katalog cen", "tab_recipes": "Przepisy", "tab_deals": "Promocje", "settings": "Ustawienia menu", "budget": "Budżet (zł)", "days": "Dni", "people": "Osoby", "store": "Sklep", "allergies": "Alergie / wykluczenia", "custom_ex": "Własne wykluczenie (np. seler, soja)", "simple": "Proste dania", "nopeel": "Bez długiego obierania", "pantry": "Masz już w domu (pominięte na liście)", "build_btn": "Ułóż menu i listę", "est_menu": "Szacunek menu", "in_budget": "W budżecie", "over_budget": "Przekroczenie", "to_cart": "Przenieś produkty do koszyka", "day": "Dzień", "products": "Produkty", "home": "w domu", "prep": "Przygotowanie", "prep_step1": "Przygotuj składniki i nagrzej płytę/piekarnik.", "prep_step2": "Doprowadź do gotowości i podawaj na ciepło.", "checklist": "Lista zakupów z menu", "search": "Szukaj produktu (mleko, pomidory, Milka)...", "cat_all": "Wszystkie kategorie", "cat_veg": "Warzywa", "cat_fruits": "Owoce", "cat_dairy": "Nabiał", "cat_sweets": "Słodycze", "cat_ready": "Gotowe", "sort_def": "Kolejność katalogu", "sort_min": "Najtańsze", "sort_name": "Alfabetycznie", "only_promos": "Tylko promocje", "promo_lbl": "Promocja", "in_cart_lbl": "W koszyku:", "per_day": "dzień", "add_recipe": "Dodaj do koszyka", "no_recipes": "Brak przepisów w tym budżecie.", "add_deal": "Dodaj promocję", "product": "Produkt z katalogu", "promo_price": "Cena promocyjna (zł)", "rule": "Zasada (opcjonalnie)", "save_deal": "Zapisz promocję", "active_deals": "Aktywne promocje", "no_deals": "Brak promocji", "cart_empty": "Koszyk jest pusty", "cart_hint": "Dodaj produkty lub składniki przepisów", "cart_btn": "Koszyk", "modal_title": "Koszyk i smart split", "close": "Zamknij", "custom_name": "Własny produkt", "split_lbl": "Smart split", "one_store": "Najlepszy 1 sklep", "clear": "Wyczyść", "copy": "Kopiuj listę", "copied": "Skopiowano listę", "added_menu": "Dodano produkty z menu do koszyka", "added_rec": "Dodano składniki do koszyka", "deal_added": "Dodano promocję", "meal_b": "Śniadanie", "meal_l": "Obiad", "meal_d": "Kolacja", "meal_b_name": "Owsianka / twaróg z owocami", "meal_l_name": "Zapiekanka z ziemniakami, pieczarkami i serem", "meal_d_name": "Bowl z tuńczykiem, kukurydzą i mozzarellą", "updated_remote": "Zaktualizowano ceny", "offline_db": "Baza offline"}, "en": {"meta": "Unified meal planner, price catalog (Biedronka / Lidl / Auchan), deals, and cart.", "theme": "Theme", "sync": "↻ prices.json", "tab_planner": "Meal Planner", "tab_catalog": "Price Catalog", "tab_recipes": "Recipes", "tab_deals": "Deals", "settings": "Menu Settings", "budget": "Budget (PLN)", "days": "Days", "people": "People", "store": "Store", "allergies": "Allergies / exclusions", "custom_ex": "Custom exclusion (e.g. celery, soy)", "simple": "Simple meals", "nopeel": "Minimal peeling", "pantry": "Already at home (excluded from list)", "build_btn": "Build menu & list", "est_menu": "Menu estimate", "in_budget": "In budget", "over_budget": "Over budget", "to_cart": "Move items to cart", "day": "Day", "products": "Ingredients", "home": "at home", "prep": "Preparation", "prep_step1": "Prep ingredients and heat stove/oven.", "prep_step2": "Cook until done and serve warm.", "checklist": "Menu shopping checklist", "search": "Search item (milk, tomatoes, Milka)...", "cat_all": "All categories", "cat_veg": "Vegetables", "cat_fruits": "Fruits", "cat_dairy": "Dairy", "cat_sweets": "Sweets", "cat_ready": "Ready meals", "sort_def": "Catalog order", "sort_min": "Lowest price", "sort_name": "Alphabetical", "only_promos": "Deals only", "promo_lbl": "Deal", "in_cart_lbl": "In cart:", "per_day": "day", "add_recipe": "Add to cart", "no_recipes": "No recipes within this budget.", "add_deal": "Add deal", "product": "Catalog item", "promo_price": "Deal price (PLN)", "rule": "Rule (optional)", "save_deal": "Save deal", "active_deals": "Active deals", "no_deals": "No active deals", "cart_empty": "Cart is empty", "cart_hint": "Add items or recipe ingredients", "cart_btn": "Cart", "modal_title": "Cart & smart split", "close": "Close", "custom_name": "Custom item", "split_lbl": "Smart split", "one_store": "Best single store", "clear": "Clear", "copy": "Copy list", "copied": "List copied", "added_menu": "Menu items added to cart", "added_rec": "Ingredients added to cart", "deal_added": "Deal added", "meal_b": "Breakfast", "meal_l": "Lunch", "meal_d": "Dinner", "meal_b_name": "Oats / curd with fruit", "meal_l_name": "Potato, mushroom & cheese bake", "meal_d_name": "Tuna, corn & mozzarella bowl", "updated_remote": "Prices updated", "offline_db": "Offline DB"}, "uk": {"meta": "Єдиний планувальник меню, каталог цін (Biedronka / Lidl / Auchan), акції та кошик.", "theme": "Тема", "sync": "↻ prices.json", "tab_planner": "Планувальник меню", "tab_catalog": "Каталог цін", "tab_recipes": "Рецепти", "tab_deals": "Акції", "settings": "Налаштування меню", "budget": "Бюджет (zł)", "days": "Днів", "people": "Осіб", "store": "Магазин", "allergies": "Алергії / винятки", "custom_ex": "Свій виняток (напр. селера, соя)", "simple": "Прості страви", "nopeel": "Без довгого чищення", "pantry": "Вже є вдома (не потрапить до списку)", "build_btn": "Скласти меню і список", "est_menu": "Оцінка меню", "in_budget": "У бюджеті", "over_budget": "Перевищення", "to_cart": "Перенести продукти в кошик", "day": "День", "products": "Продукти", "home": "вдома", "prep": "Приготування", "prep_step1": "Підготуйте інгредієнти та розігрійте плиту/духовку.", "prep_step2": "Доведіть до готовності та подавайте теплим.", "checklist": "Чек-лист покупок з меню", "search": "Пошук товару (молоко, помідори, Milka)...", "cat_all": "Усі категорії", "cat_veg": "Овочі", "cat_fruits": "Фрукти", "cat_dairy": "Молочне", "cat_sweets": "Солодощі", "cat_ready": "Готові страви", "sort_def": "Порядок каталогу", "sort_min": "Найдешевші", "sort_name": "За алфавітом", "only_promos": "Лише акції", "promo_lbl": "Акція", "in_cart_lbl": "У кошику:", "per_day": "день", "add_recipe": "Додати в кошик", "no_recipes": "Немає рецептів у межах бюджету.", "add_deal": "Додати акцію", "product": "Товар з каталогу", "promo_price": "Акційна ціна (zł)", "rule": "Правило (необов'язково)", "save_deal": "Зберегти акцію", "active_deals": "Активні акції", "no_deals": "Немає акцій", "cart_empty": "Кошик порожній", "cart_hint": "Додайте товари або інгредієнти рецептів", "cart_btn": "Кошик", "modal_title": "Кошик і розумний спліт", "close": "Закрити", "custom_name": "Свій товар", "split_lbl": "Розумний спліт", "one_store": "Найкращий 1 магазин", "clear": "Очистити", "copy": "Копіювати список", "copied": "Список скопійовано", "added_menu": "Продукти меню додано до кошика", "added_rec": "Інгредієнти додано до кошика", "deal_added": "Акцію додано", "meal_b": "Сніданок", "meal_l": "Обід", "meal_d": "Вечеря", "meal_b_name": "Вівсянка / сир з фруктами", "meal_l_name": "Запіканка з картоплею, печерицями та сиром", "meal_d_name": "Боул з тунцем, кукурудзою та моцарелою", "updated_remote": "Ціни оновлено", "offline_db": "Офлайн-база"}, "ru": {"meta": "Единый планировщик меню, каталог цен (Biedronka / Lidl / Auchan), акции и корзина.", "theme": "Тема", "sync": "↻ prices.json", "tab_planner": "Планировщик меню", "tab_catalog": "Каталог цен", "tab_recipes": "Рецепты", "tab_deals": "Промо / Скидки", "settings": "Настройки меню", "budget": "Бюджет (zł)", "days": "Дней", "people": "Людей", "store": "Магазин", "allergies": "Аллергии / исключения", "custom_ex": "Своё исключение (напр. seler, soja)", "simple": "Простые блюда", "nopeel": "Без долгой чистки", "pantry": "Уже есть дома (не попадёт в список)", "build_btn": "Собрать меню и список", "est_menu": "Оценка меню", "in_budget": "В бюджете", "over_budget": "Превышение", "to_cart": "Перенести продукты в корзину", "day": "День", "products": "Продукты", "home": "дома", "prep": "Приготовление", "prep_step1": "Подготовьте ингредиенты и разогрейте плиту/духовку.", "prep_step2": "Доведите до готовности и подавайте тёплым.", "checklist": "Чек-лист покупок из меню", "search": "Поиск товара (молоко, помидоры, Milka)...", "cat_all": "Все категории", "cat_veg": "Овощи", "cat_fruits": "Фрукты", "cat_dairy": "Молочка", "cat_sweets": "Сладкое", "cat_ready": "Готовые блюда", "sort_def": "Порядок каталога", "sort_min": "Сначала дешевле", "sort_name": "По алфавиту", "only_promos": "Только акции", "promo_lbl": "Акция", "in_cart_lbl": "В корзине:", "per_day": "день", "add_recipe": "Добавить в корзину", "no_recipes": "Нет рецептов в пределах бюджета.", "add_deal": "Добавить промо / скидку", "product": "Товар из каталога", "promo_price": "Цена по акции (zł)", "rule": "Правило (опционально)", "save_deal": "Сохранить акцию", "active_deals": "Активные акции", "no_deals": "Нет акций", "cart_empty": "Корзина пуста", "cart_hint": "Добавьте товары или ингредиенты рецептов", "cart_btn": "Корзина", "modal_title": "Корзина и умный сплит", "close": "Закрыть", "custom_name": "Свой товар", "split_lbl": "Умный сплит", "one_store": "Лучший 1 магазин", "clear": "Очистить", "copy": "Копировать список", "copied": "Список скопирован", "added_menu": "Продукты меню добавлены в корзину", "added_rec": "Ингредиенты добавлены в корзину", "deal_added": "Акция добавлена", "meal_b": "Завтрак", "meal_l": "Обед", "meal_d": "Ужин", "meal_b_name": "Овсянка / творог с фруктами", "meal_l_name": "Запеканка с картофелем, грибами и сыром", "meal_d_name": "Салат-боул с тунцом, кукурузой и моцареллой", "updated_remote": "Цены обновлены", "offline_db": "Офлайн-база"}};
+    const CATALOG = {"potatoes": {"pl": "Ziemniaki", "en": "Potatoes", "uk": "Картопля", "ru": "Картофель", "category": "vegetables"}, "onion": {"pl": "Cebula", "en": "Onion", "uk": "Цибуля", "ru": "Лук", "category": "vegetables"}, "carrot": {"pl": "Marchew", "en": "Carrot", "uk": "Морква", "ru": "Морковь", "category": "vegetables"}, "tomatoes": {"pl": "Pomidory", "en": "Tomatoes", "uk": "Помідори", "ru": "Помидоры", "category": "vegetables"}, "cucumber": {"pl": "Ogórki", "en": "Cucumbers", "uk": "Огірки", "ru": "Огурцы", "category": "vegetables"}, "mushrooms_champignon": {"pl": "Pieczarki", "en": "Champignons", "uk": "Печериці", "ru": "Шампиньоны", "category": "vegetables"}, "corn_canned": {"pl": "Kukurydza konserwowa", "en": "Canned corn", "uk": "Консервована кукурудза", "ru": "Кукуруза консервированная", "category": "vegetables"}, "bananas": {"pl": "Banany", "en": "Bananas", "uk": "Банани", "ru": "Бананы", "category": "fruits"}, "apples": {"pl": "Jabłka", "en": "Apples", "uk": "Яблука", "ru": "Яблоки", "category": "fruits"}, "milk": {"pl": "Mleko 1L", "en": "Milk 1L", "uk": "Молоко 1L", "ru": "Молоко 1L", "category": "dairy"}, "butter": {"pl": "Masło 200g", "en": "Butter 200g", "uk": "Масло 200g", "ru": "Масло 200g", "category": "dairy"}, "eggs_10": {"pl": "Jajka 10 szt.", "en": "Eggs 10 pcs", "uk": "Яйця 10 шт.", "ru": "Яйца 10 шт.", "category": "dairy"}, "twarog_sernikowy": {"pl": "Twaróg sernikowy 1kg", "en": "Curd cheese 1kg", "uk": "Сир кисломолочний 1kg", "ru": "Творог 1kg", "category": "dairy"}, "cheese_gouda": {"pl": "Ser Gouda 250g", "en": "Gouda cheese 250g", "uk": "Сир Гауда 250g", "ru": "Сыр Гауда 250g", "category": "dairy"}, "cheese_mozzarella": {"pl": "Mozzarella 125g", "en": "Mozzarella 125g", "uk": "Моцарела 125g", "ru": "Моцарелла 125g", "category": "dairy"}, "cream_18": {"pl": "Śmietana 18% 330g", "en": "Sour cream 18% 330g", "uk": "Сметана 18% 330g", "ru": "Сметана 18% 330g", "category": "dairy"}, "milka100": {"pl": "Milka 100g", "en": "Milka 100g", "uk": "Milka 100g", "ru": "Milka 100g", "category": "sweets"}, "honey_400": {"pl": "Miód 400g", "en": "Honey 400g", "uk": "Мед 400g", "ru": "Мёд 400g", "category": "sweets"}, "tuna_can": {"pl": "Tuńczyk 170g", "en": "Tuna 170g", "uk": "Тунець 170g", "ru": "Тунец 170g", "category": "ready_meals"}};
+    const RECIPES = [{"id": "potato_bake", "title": {"pl": "Zapiekanka ziemniaczano-warzywna", "en": "Potato & veggie bake", "uk": "Картопляно-овочева запіканка", "ru": "Картофельно-овощная запеканка"}, "basePeople": 2, "ingredients": [{"key": "potatoes", "qty": 0.5}, {"key": "onion", "qty": 0.5}, {"key": "carrot", "qty": 0.5}, {"key": "mushrooms_champignon", "qty": 0.5}, {"key": "cream_18", "qty": 0.5}, {"key": "cheese_gouda", "qty": 0.5}], "steps": {"pl": "Pokrój ziemniaki i pieczarki, podsmaż cebulę i marchew, zalej śmietaną i zapiekaj pod serem 35–40 min w 190 °C.", "en": "Slice potatoes and mushrooms, sauté onion and carrot, cover with sour cream and bake with cheese for 35–40 min at 190 °C.", "uk": "Наріжте картоплю та печериці, обсмажте цибулю й моркву, залийте сметаною та запікайте під сиром 35–40 хв при 190 °C.", "ru": "Нарежьте картофель и грибы, обжарьте лук и морковь, залейте сметаной и запеките под сыром 35–40 мин при 190 °C."}}, {"id": "tuna_bowl", "title": {"pl": "Sałatka-bowl z tuńczykiem", "en": "Tuna salad bowl", "uk": "Салат-боул з тунцем", "ru": "Салат-боул с тунцом"}, "basePeople": 2, "ingredients": [{"key": "tuna_can", "qty": 1}, {"key": "corn_canned", "qty": 1}, {"key": "tomatoes", "qty": 0.3}, {"key": "cucumber", "qty": 0.25}, {"key": "cheese_mozzarella", "qty": 1}], "steps": {"pl": "Wymieszaj warzywa, kukurydzę i tuńczyka, dodaj mozzarellę i skrop cytryną.", "en": "Mix veggies, corn, and tuna, top with mozzarella, and drizzle with lemon.", "uk": "Змішайте овочі, кукурудзу та тунець, додайте моцарелу і скропіть лимоном.", "ru": "Смешайте овощи, кукурузу и тунца, добавьте моцареллу и сбрызните лимоном."}}, {"id": "lazy_sernik", "title": {"pl": "Sernik na leniucha", "en": "Lazy cheesecake bake", "uk": "Лінивий сирник", "ru": "Творожная запеканка"}, "basePeople": 4, "ingredients": [{"key": "twarog_sernikowy", "qty": 1}, {"key": "eggs_10", "qty": 0.4}, {"key": "butter", "qty": 0.5}, {"key": "honey_400", "qty": 0.25}], "steps": {"pl": "Zmiksuj twaróg z jajkami, miękkim masłem i miodem, piecz 40–45 min w 180 °C.", "en": "Blend curd cheese with eggs, soft butter, and honey; bake 40–45 min at 180 °C.", "uk": "Збийте сир з яйцями, м'яким маслом і медом, випікайте 40–45 хв при 180 °C.", "ru": "Взбейте творог с яйцами, мягким маслом и мёдом, выпекайте 40–45 мин при 180 °C."}}];
 
-    let appData = {"updatedAt": "2026-12-21", "prices": {"potatoes": {"biedronka": 0.99, "lidl": 1.99, "auchan": 0.98, "unit": "kg"}, "onion": {"biedronka": 2.49, "lidl": 3.99, "auchan": 2.18, "unit": "kg"}, "carrot": {"biedronka": 2.99, "lidl": 2.99, "auchan": 2.79, "unit": "kg"}, "tomatoes": {"biedronka": 9.99, "lidl": 10.99, "auchan": 9.49, "unit": "kg"}, "cucumber": {"biedronka": 7.99, "lidl": 7.49, "auchan": 7.99, "unit": "kg"}, "mushrooms_champignon": {"biedronka": 7.99, "lidl": 7.49, "auchan": 7.99, "unit": "500g"}, "corn_canned": {"biedronka": 3.49, "lidl": 3.49, "auchan": 2.88, "unit": "400g"}, "bananas": {"biedronka": 6.99, "lidl": 6.99, "auchan": 7.29, "unit": "kg"}, "apples": {"biedronka": 4.49, "lidl": 4.29, "auchan": 4.69, "unit": "kg"}, "milk": {"biedronka": 3.49, "lidl": 2.29, "auchan": 2.24, "unit": "1L"}, "butter": {"biedronka": 4.99, "lidl": 4.99, "auchan": 3.74, "unit": "200g"}, "eggs_10": {"biedronka": 10.99, "lidl": 10.49, "auchan": 11.48, "unit": "10 szt."}, "twarog_sernikowy": {"biedronka": 8.99, "lidl": 9.79, "auchan": 6.95, "unit": "1kg"}, "cheese_gouda": {"biedronka": 8.99, "lidl": 8.49, "auchan": 9.49, "unit": "250g"}, "cheese_mozzarella": {"biedronka": 3.99, "lidl": 3.79, "auchan": 4.19, "unit": "125g"}, "cream_18": {"biedronka": 3.89, "lidl": 3.79, "auchan": 3.99, "unit": "330g"}, "milka100": {"biedronka": 5.59, "lidl": 5.49, "auchan": 5.79, "unit": "100g"}, "honey_400": {"biedronka": 7.99, "lidl": 8.4, "auchan": 6.59, "unit": "400g"}, "tuna_can": {"biedronka": 6.49, "lidl": 6.29, "auchan": 6.89, "unit": "170g"}}, "promos": [{"key": "milka100", "store": "biedronka", "promoPrice": 3.79, "rule": "przy zakupie 2 szt.", "validUntil": "2026-12-27"}]};
-    const CATALOG = {"potatoes": {"name": "Картофель / Ziemniaki", "category": "vegetables"}, "onion": {"name": "Лук / Cebula", "category": "vegetables"}, "carrot": {"name": "Морковь / Marchew", "category": "vegetables"}, "tomatoes": {"name": "Помидоры / Pomidory", "category": "vegetables"}, "cucumber": {"name": "Огурцы / Ogórki", "category": "vegetables"}, "mushrooms_champignon": {"name": "Шампиньоны / Pieczarki", "category": "vegetables"}, "corn_canned": {"name": "Кукуруза / Kukurydza", "category": "vegetables"}, "bananas": {"name": "Бананы / Banany", "category": "fruits"}, "apples": {"name": "Яблоки / Jabłka", "category": "fruits"}, "milk": {"name": "Молоко 1L / Mleko", "category": "dairy"}, "butter": {"name": "Масло 200g / Masło", "category": "dairy"}, "eggs_10": {"name": "Яйца 10 шт. / Jajka", "category": "dairy"}, "twarog_sernikowy": {"name": "Творог 1kg / Twaróg", "category": "dairy"}, "cheese_gouda": {"name": "Сыр Гауда / Ser Gouda", "category": "dairy"}, "cheese_mozzarella": {"name": "Моцарелла / Mozzarella", "category": "dairy"}, "cream_18": {"name": "Сметана 18% / Śmietana", "category": "dairy"}, "milka100": {"name": "Milka 100g", "category": "sweets"}, "honey_400": {"name": "Мёд 400g / Miód", "category": "sweets"}, "tuna_can": {"name": "Тунец 170g / Tuńczyk", "category": "ready_meals"}};
-    const RECIPES = [{"id": "potato_bake", "title": "Картофельно-овощная запеканка с сыром", "basePeople": 2, "ingredients": [{"key": "potatoes", "qty": 0.5, "label": "Картофель"}, {"key": "onion", "qty": 0.5, "label": "Лук"}, {"key": "carrot", "qty": 0.5, "label": "Морковь"}, {"key": "mushrooms_champignon", "qty": 0.5, "label": "Шампиньоны"}, {"key": "cream_18", "qty": 0.5, "label": "Сметана 18%"}, {"key": "cheese_gouda", "qty": 0.5, "label": "Сыр Гауда"}], "steps": "Нарежьте картофель и грибы, обжарьте лук и морковь, залейте сметаной и запеките под сыром 35–40 мин при 190 °C."}, {"id": "tuna_bowl", "title": "Салат-боул с тунцом, кукурузой и моцареллой", "basePeople": 2, "ingredients": [{"key": "tuna_can", "qty": 1, "label": "Тунец 170g"}, {"key": "corn_canned", "qty": 1, "label": "Кукуруза 400g"}, {"key": "tomatoes", "qty": 0.3, "label": "Помидоры"}, {"key": "cucumber", "qty": 0.25, "label": "Огурцы"}, {"key": "cheese_mozzarella", "qty": 1, "label": "Моцарелла"}], "steps": "Смешайте овощи, кукурузу и тунца, сверху добавьте моцареллу, сбрызните лимоном."}, {"id": "lazy_sernik", "title": "Творожная запеканка «ленивый серник»", "basePeople": 4, "ingredients": [{"key": "twarog_sernikowy", "qty": 1, "label": "Творог 1kg"}, {"key": "eggs_10", "qty": 0.4, "label": "Яйца"}, {"key": "butter", "qty": 0.5, "label": "Масло"}, {"key": "honey_400", "qty": 0.25, "label": "Мёд"}], "steps": "Взбейте творог с яйцами, мягким маслом и мёдом, выпекайте 40–45 мин при 180 °C."}];
-
-    let lang = localStorage.getItem("sk_lang") || "ru";
+    let appData = {"updatedAt": "2026-12-21", "categories": {"vegetables": ["potatoes", "onion", "carrot", "wloszczyzna", "broccoli", "tomatoes", "cucumber", "bell_pepper", "garlic", "cabbage_white", "sauerkraut", "spinach", "mushrooms_champignon", "peas_canned", "corn_canned", "pickles_jar"], "fruits": ["bananas", "apples", "mandarins", "oranges", "lemons", "grapes", "avocado", "kiwi", "strawberries_frozen"], "dairy": ["milk", "milk_lactose_free", "butter", "eggs_10", "eggs_20", "greek_yogurt", "skyr", "twarog", "twarog_sernikowy", "cheese_gouda", "cheese_mozzarella", "kefir", "cream_18"], "sweets": ["milka100", "wedel100", "chocolate_nuts", "haribo85", "haribo240", "cookies_butter", "wafer_bars", "ice_cream_tub", "honey_400", "poppy_mass_850"], "ready_meals": ["pierogi_ruskie", "pierogi_meat", "pizza_frozen", "lasagna_ready", "barszcz_1l", "zurek_ready", "vifon70", "vifonKimchi", "amino60", "knorr61", "nongshim112", "tuna_can", "hummus", "puff_pastry"]}, "prices": {"potatoes": {"biedronka": 0.99, "lidl": 1.99, "auchan": 0.98, "unit": "kg"}, "onion": {"biedronka": 2.49, "lidl": 3.99, "auchan": 2.18, "unit": "kg"}, "carrot": {"biedronka": 2.99, "lidl": 2.99, "auchan": 2.79, "unit": "kg"}, "wloszczyzna": {"biedronka": 5.99, "lidl": 8.99, "auchan": 3.98, "unit": "opak."}, "broccoli": {"biedronka": 5.99, "lidl": 5.49, "auchan": 6.19, "unit": "szt."}, "tomatoes": {"biedronka": 9.99, "lidl": 10.99, "auchan": 9.49, "unit": "kg"}, "cucumber": {"biedronka": 7.99, "lidl": 7.49, "auchan": 7.99, "unit": "kg"}, "bell_pepper": {"biedronka": 12.99, "lidl": 12.99, "auchan": 13.49, "unit": "kg"}, "garlic": {"biedronka": 2.49, "lidl": 2.49, "auchan": 2.39, "unit": "szt."}, "cabbage_white": {"biedronka": 3.49, "lidl": 3.49, "auchan": 3.29, "unit": "kg"}, "sauerkraut": {"biedronka": 4.49, "lidl": 4.99, "auchan": 3.65, "unit": "kg"}, "spinach": {"biedronka": 5.99, "lidl": 5.99, "auchan": 5.99, "unit": "200g"}, "mushrooms_champignon": {"biedronka": 7.99, "lidl": 7.49, "auchan": 7.99, "unit": "500g"}, "peas_canned": {"biedronka": 3.19, "lidl": 3.29, "auchan": 2.54, "unit": "400g"}, "corn_canned": {"biedronka": 3.49, "lidl": 3.49, "auchan": 2.88, "unit": "400g"}, "pickles_jar": {"biedronka": 5.99, "lidl": 5.19, "auchan": 5.18, "unit": "400g"}, "bananas": {"biedronka": 6.99, "lidl": 6.99, "auchan": 7.29, "unit": "kg"}, "apples": {"biedronka": 4.49, "lidl": 4.29, "auchan": 4.69, "unit": "kg"}, "mandarins": {"biedronka": 4.99, "lidl": 4.99, "auchan": 2.98, "unit": "kg"}, "oranges": {"biedronka": 5.99, "lidl": 5.99, "auchan": 5.49, "unit": "kg"}, "lemons": {"biedronka": 8.99, "lidl": 8.99, "auchan": 8.49, "unit": "kg"}, "grapes": {"biedronka": 13.99, "lidl": 13.99, "auchan": 12.99, "unit": "500g"}, "avocado": {"biedronka": 4.99, "lidl": 4.99, "auchan": 5.29, "unit": "szt."}, "kiwi": {"biedronka": 1.69, "lidl": 1.69, "auchan": 1.59, "unit": "szt."}, "strawberries_frozen": {"biedronka": 10.99, "lidl": 10.99, "auchan": 11.49, "unit": "450g"}, "milk": {"biedronka": 3.49, "lidl": 2.29, "auchan": 2.24, "unit": "1L"}, "milk_lactose_free": {"biedronka": 4.49, "lidl": 4.39, "auchan": 4.88, "unit": "1L"}, "butter": {"biedronka": 4.99, "lidl": 4.99, "auchan": 3.74, "unit": "200g"}, "eggs_10": {"biedronka": 10.99, "lidl": 10.49, "auchan": 11.48, "unit": "10 szt."}, "eggs_20": {"biedronka": 14.99, "lidl": 16.99, "auchan": 14.98, "unit": "20 szt."}, "greek_yogurt": {"biedronka": 4.49, "lidl": 4.29, "auchan": 4.38, "unit": "400g"}, "skyr": {"biedronka": 2.99, "lidl": 2.89, "auchan": 3.19, "unit": "150g"}, "twarog": {"biedronka": 4.29, "lidl": 4.19, "auchan": 4.59, "unit": "250g"}, "twarog_sernikowy": {"biedronka": 8.99, "lidl": 9.79, "auchan": 6.95, "unit": "1kg"}, "cheese_gouda": {"biedronka": 8.99, "lidl": 8.49, "auchan": 9.49, "unit": "250g"}, "cheese_mozzarella": {"biedronka": 3.99, "lidl": 3.79, "auchan": 4.19, "unit": "125g"}, "kefir": {"biedronka": 2.99, "lidl": 2.89, "auchan": 3.09, "unit": "400g"}, "cream_18": {"biedronka": 3.89, "lidl": 3.79, "auchan": 3.99, "unit": "330g"}, "milka100": {"biedronka": 5.59, "lidl": 5.49, "auchan": 5.79, "unit": "100g"}, "wedel100": {"biedronka": 5.99, "lidl": 5.99, "auchan": 6.19, "unit": "100g"}, "chocolate_nuts": {"biedronka": 6.49, "lidl": 6.29, "auchan": 6.19, "unit": "100g"}, "haribo85": {"biedronka": 3.38, "lidl": 3.39, "auchan": 3.59, "unit": "85g"}, "haribo240": {"biedronka": 7.49, "lidl": 7.49, "auchan": 7.99, "unit": "240g"}, "cookies_butter": {"biedronka": 4.99, "lidl": 4.99, "auchan": 5.29, "unit": "200g"}, "wafer_bars": {"biedronka": 6.99, "lidl": 6.79, "auchan": 7.19, "unit": "opak."}, "ice_cream_tub": {"biedronka": 14.99, "lidl": 14.99, "auchan": 15.99, "unit": "900ml"}, "honey_400": {"biedronka": 7.99, "lidl": 8.4, "auchan": 6.59, "unit": "400g"}, "poppy_mass_850": {"biedronka": 7.99, "lidl": 8.99, "auchan": 6.98, "unit": "850g"}, "pierogi_ruskie": {"biedronka": 7.99, "lidl": 7.99, "auchan": 8.49, "unit": "400g"}, "pierogi_meat": {"biedronka": 8.49, "lidl": 8.49, "auchan": 8.99, "unit": "400g"}, "pizza_frozen": {"biedronka": 10.99, "lidl": 10.49, "auchan": 11.49, "unit": "szt."}, "lasagna_ready": {"biedronka": 11.99, "lidl": 11.49, "auchan": 12.49, "unit": "400g"}, "barszcz_1l": {"biedronka": 6.99, "lidl": 7.99, "auchan": 6.98, "unit": "1L"}, "zurek_ready": {"biedronka": 6.49, "lidl": 6.49, "auchan": 6.79, "unit": "500ml"}, "vifon70": {"biedronka": 2.09, "lidl": 2.19, "auchan": 2.29, "unit": "70g"}, "vifonKimchi": {"biedronka": 3.49, "lidl": 3.59, "auchan": 3.69, "unit": "75g"}, "amino60": {"biedronka": 2.89, "lidl": 2.99, "auchan": 2.99, "unit": "60g"}, "knorr61": {"biedronka": 3.38, "lidl": 3.49, "auchan": 3.59, "unit": "61g"}, "nongshim112": {"biedronka": 7.28, "lidl": 7.49, "auchan": 7.69, "unit": "112g"}, "tuna_can": {"biedronka": 6.49, "lidl": 6.29, "auchan": 6.89, "unit": "170g"}, "hummus": {"biedronka": 6.99, "lidl": 6.79, "auchan": 7.29, "unit": "200g"}, "puff_pastry": {"biedronka": 5.49, "lidl": 5.29, "auchan": 5.69, "unit": "275g"}}, "packPrices": {"potatoes": 0.99, "onion": 2.49, "carrot": 2.99, "wloszczyzna": 5.99, "broccoli": 5.99, "tomatoes": 9.99, "cucumber": 7.99, "bell_pepper": 12.99, "garlic": 2.49, "cabbage_white": 3.49, "sauerkraut": 4.49, "spinach": 5.99, "mushrooms_champignon": 7.99, "peas_canned": 3.19, "corn_canned": 3.49, "pickles_jar": 5.99, "bananas": 6.99, "apples": 4.49, "mandarins": 4.99, "oranges": 5.99, "lemons": 8.99, "grapes": 13.99, "avocado": 4.99, "kiwi": 1.69, "strawberries_frozen": 10.99, "milk": 3.49, "milk_lactose_free": 4.49, "butter": 4.99, "eggs_10": 10.99, "eggs_20": 14.99, "greek_yogurt": 4.49, "skyr": 2.99, "twarog": 4.29, "twarog_sernikowy": 8.99, "cheese_gouda": 8.99, "cheese_mozzarella": 3.99, "kefir": 2.99, "cream_18": 3.89, "milka100": 5.59, "wedel100": 5.99, "chocolate_nuts": 6.49, "haribo85": 3.38, "haribo240": 7.49, "cookies_butter": 4.99, "wafer_bars": 6.99, "ice_cream_tub": 14.99, "honey_400": 7.99, "poppy_mass_850": 7.99, "pierogi_ruskie": 7.99, "pierogi_meat": 8.49, "pizza_frozen": 10.99, "lasagna_ready": 11.99, "barszcz_1l": 6.99, "zurek_ready": 6.49, "vifon70": 2.09, "vifonKimchi": 3.49, "amino60": 2.89, "knorr61": 3.38, "nongshim112": 7.28, "tuna_can": 6.49, "hummus": 6.99, "puff_pastry": 5.49}, "promos": [{"key": "milka100", "store": "biedronka", "promoPrice": 3.79, "rule": "przy zakupie 2 szt.", "validUntil": "2026-12-27"}]};
+    let lang = localStorage.getItem("sk_lang") || "pl";
+    if (!I18N[lang]) lang = "pl";
     let cart = JSON.parse(localStorage.getItem("sk_cart") || "{}");
     let customItems = JSON.parse(localStorage.getItem("sk_custom") || "{}");
     let plannerState = { budget: 250, days: 5, people: 2, store: "biedronka", allergens: [], customEx: "", simple: true, noPeel: false, pantry: ["eggs_10", "onion"] };
     let plannerSlots = [];
     let plannerChecked = {};
     let plannerSeed = 7;
+    let lastSyncMode = "offline";
 
+    const t = key => I18N[lang]?.[key] ?? I18N.pl[key] ?? key;
+    const itemName = key => CATALOG[key]?.[lang] || CATALOG[key]?.pl || key;
     const fmt = v => (typeof v === "number" && Number.isFinite(v)) ? `${v.toFixed(2)} zł` : "—";
+
     function toast(msg) {
       const el = document.getElementById("toast");
       el.textContent = msg; el.classList.add("show");
@@ -288,24 +292,36 @@
       return ci && typeof ci[store] === "number" ? ci[store] : undefined;
     }
 
+    function applyI18n() {
+      document.documentElement.lang = lang;
+      document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+      document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+      document.querySelectorAll("#lang-seg button").forEach(b => b.classList.toggle("on", b.dataset.lang === lang));
+      const metaEl = document.querySelector('[data-i18n="meta"]');
+      const upd = appData.updatedAt || "—";
+      metaEl.textContent = `${t("meta")} (${lastSyncMode === "remote" ? t("updated_remote") : t("offline_db")}: ${upd})`;
+      renderDealsSelect();
+      renderPlannerControls();
+      renderPlanner();
+      renderCatalog();
+      renderRecipes();
+      renderDeals();
+      updateCartBar();
+    }
+
     document.getElementById("theme-btn").onclick = () => {
       const isDark = document.documentElement.getAttribute("data-theme") === "dark";
       document.documentElement.setAttribute("data-theme", isDark ? "light" : "dark");
-      toast(isDark ? "Светлая тема" : "Тёмная тема");
+      toast(t("theme"));
     };
     document.querySelectorAll("#lang-seg button").forEach(b => {
-      b.classList.toggle("on", b.dataset.lang === lang);
-      b.onclick = () => {
-        lang = b.dataset.lang; localStorage.setItem("sk_lang", lang);
-        document.querySelectorAll("#lang-seg button").forEach(x => x.classList.toggle("on", x.dataset.lang === lang));
-        toast("Язык: " + lang.toUpperCase());
-      };
+      b.onclick = () => { lang = b.dataset.lang; localStorage.setItem("sk_lang", lang); applyI18n(); };
     });
     document.querySelectorAll("#main-tabs button").forEach(b => {
       b.onclick = () => {
-        const t = b.dataset.tab;
-        document.querySelectorAll("#main-tabs button").forEach(x => x.classList.toggle("on", x.dataset.tab === t));
-        ["planner", "catalog", "recipes", "deals"].forEach(id => { document.getElementById("tab-" + id).hidden = id !== t; });
+        const tTab = b.dataset.tab;
+        document.querySelectorAll("#main-tabs button").forEach(x => x.classList.toggle("on", x.dataset.tab === tTab));
+        ["planner", "catalog", "recipes", "deals"].forEach(id => { document.getElementById("tab-" + id).hidden = id !== tTab; });
       };
     });
 
@@ -314,7 +330,7 @@
         `<label class="chip"><input type="checkbox" data-al="${a}" ${plannerState.allergens.includes(a)?"checked":""} /> ${a}</label>`
       ).join("");
       document.getElementById("pantry-chips").innerHTML = PANTRY_KEYS.map(k =>
-        `<label class="chip"><input type="checkbox" data-pa="${k}" ${plannerState.pantry.includes(k)?"checked":""} /> ${(CATALOG[k]?.name || k)}</label>`
+        `<label class="chip"><input type="checkbox" data-pa="${k}" ${plannerState.pantry.includes(k)?"checked":""} /> ${itemName(k)}</label>`
       ).join("");
       document.querySelectorAll("[data-al]").forEach(cb => cb.onchange = () => {
         plannerState.allergens = [...document.querySelectorAll("[data-al]:checked")].map(x => x.dataset.al);
@@ -325,20 +341,19 @@
       });
     }
 
-    const MEAL_TEMPLATES = [
-      { tag: "Завтрак", name: "Овсянка/творог с фруктами", keys: ["milk", "bananas", "apples"], cost: 9.5 },
-      { tag: "Обед", name: "Запеканка с картофелем, грибами и сыром", keys: ["potatoes", "mushrooms_champignon", "cream_18", "cheese_gouda"], cost: 18.0 },
-      { tag: "Ужин", name: "Салат-боул с тунцом, кукурузой и моцареллой", keys: ["tuna_can", "corn_canned", "tomatoes", "cheese_mozzarella"], cost: 15.5 }
-    ];
-
     function buildPlanner() {
       plannerState.budget = parseFloat(document.getElementById("p-budget").value) || 250;
       plannerState.days = Math.min(14, Math.max(1, parseInt(document.getElementById("p-days").value || "5", 10)));
       plannerState.people = Math.min(6, Math.max(1, parseInt(document.getElementById("p-people").value || "2", 10)));
       plannerState.store = document.getElementById("p-store").value;
       plannerSeed++;
+      const defs = [
+        { tagKey: "meal_b", nameKey: "meal_b_name", keys: ["milk", "bananas", "apples"], cost: 9.5 },
+        { tagKey: "meal_l", nameKey: "meal_l_name", keys: ["potatoes", "mushrooms_champignon", "cream_18", "cheese_gouda"], cost: 18.0 },
+        { tagKey: "meal_d", nameKey: "meal_d_name", keys: ["tuna_can", "corn_canned", "tomatoes", "cheese_mozzarella"], cost: 15.5 }
+      ];
       plannerSlots = Array.from({ length: plannerState.days }, (_, d) =>
-        MEAL_TEMPLATES.map((m, idx) => ({
+        defs.map((m, idx) => ({
           ...m, day: d + 1,
           cost: +(m.cost * (plannerState.people / 2) * (0.9 + ((d + idx + plannerSeed) % 3) * 0.08)).toFixed(2)
         }))
@@ -357,36 +372,36 @@
         <div class="panel" style="margin-bottom:14px;">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;">
             <div>
-              <div class="hint">Оценка меню (${STORE_NAMES[plannerState.store]})</div>
+              <div class="hint">${t("est_menu")} (${STORE_NAMES[plannerState.store]})</div>
               <div class="sum-big ${over?"over":""}">${fmt(total)}</div>
-              <div class="hint">Бюджет: ${fmt(plannerState.budget)} · ${plannerState.days} дн. · ${plannerState.people} чел.</div>
+              <div class="hint">${t("budget")}: ${fmt(plannerState.budget)} · ${plannerState.days} ${t("days").toLowerCase()} · ${plannerState.people} ${t("people").toLowerCase()}</div>
             </div>
-            <span class="pill ${over?"bad":"good"}">${over ? "Превышение " + fmt(total - plannerState.budget) : "В бюджете"}</span>
+            <span class="pill ${over?"bad":"good"}">${over ? `${t("over_budget")} ${fmt(total - plannerState.budget)}` : t("in_budget")}</span>
           </div>
           <div class="bar"><span class="${over?"over":""}" style="width:${pct}%"></span></div>
-          <div><button type="button" class="btn primary" id="planner-to-cart">Перенести продукты в корзину</button></div>
+          <div><button type="button" class="btn primary" id="planner-to-cart">${t("to_cart")}</button></div>
         </div>
         ${plannerSlots.map(dayMeals => `
           <article class="day">
-            <h3>День ${dayMeals[0].day}</h3>
+            <h3>${t("day")} ${dayMeals[0].day}</h3>
             ${dayMeals.map(m => `
               <details class="meal">
-                <summary><span class="mtag">${m.tag}</span><span>${m.name}</span><span class="mcost">≈ ${fmt(m.cost)}</span></summary>
+                <summary><span class="mtag">${t(m.tagKey)}</span><span>${t(m.nameKey)}</span><span class="mcost">≈ ${fmt(m.cost)}</span></summary>
                 <div class="mbody">
-                  <div><h4 style="margin-bottom:6px;">Продукты</h4><ul class="ings">${m.keys.map(k => `<li><span>${CATALOG[k]?.name || k}</span><span>${plannerState.pantry.includes(k) ? "дома" : fmt(getPrice(k, plannerState.store))}</span></li>`).join("")}</ul></div>
-                  <div><h4 style="margin-bottom:6px;">Приготовление</h4><ol class="steps"><li>Подготовьте ингредиенты и разогрейте плиту/духовку.</li><li>Доведите до готовности и подавайте тёплым.</li></ol></div>
+                  <div><h4 style="margin-bottom:6px;">${t("products")}</h4><ul class="ings">${m.keys.map(k => `<li><span>${itemName(k)}</span><span>${plannerState.pantry.includes(k) ? t("home") : fmt(getPrice(k, plannerState.store))}</span></li>`).join("")}</ul></div>
+                  <div><h4 style="margin-bottom:6px;">${t("prep")}</h4><ol class="steps"><li>${t("prep_step1")}</li><li>${t("prep_step2")}</li></ol></div>
                 </div>
               </details>
             `).join("")}
           </article>
         `).join("")}
         <div class="panel">
-          <h3>Чек-лист покупок из меню</h3>
+          <h3>${t("checklist")}</h3>
           <ul class="shoplist">${shopKeys.map(k => `
             <li class="${plannerChecked[k]?"done":""}">
               <label style="display:flex;gap:8px;align-items:center;cursor:pointer;">
                 <input type="checkbox" data-chk="${k}" ${plannerChecked[k]?"checked":""} />
-                <span>${CATALOG[k]?.name || k}</span>
+                <span>${itemName(k)}</span>
               </label>
               <span>${fmt(getPrice(k, plannerState.store))}</span>
             </li>
@@ -395,7 +410,7 @@
       `;
       document.getElementById("planner-to-cart").onclick = () => {
         for (const k of shopKeys) cart[k] = (cart[k] || 0) + 1;
-        saveCart(); updateCartBar(); toast("Продукты меню добавлены в корзину");
+        saveCart(); updateCartBar(); toast(t("added_menu"));
       };
       root.querySelectorAll("[data-chk]").forEach(cb => cb.onchange = () => {
         plannerChecked[cb.dataset.chk] = cb.checked; renderPlanner();
@@ -409,11 +424,11 @@
       const sort = document.getElementById("c-sort").value;
       const onlyP = document.getElementById("c-promos").checked;
       const entries = Object.entries(appData.prices || {})
-        .map(([key, info]) => ({ key, name: CATALOG[key]?.name || key, category: CATALOG[key]?.category || "other", ...info }))
+        .map(([key, info]) => ({ key, name: itemName(key), category: CATALOG[key]?.category || "other", ...info }))
         .filter(it => cat === "all" || it.category === cat)
         .filter(it => !onlyP || getPromos(it.key).length > 0)
         .filter(it => !q || it.name.toLowerCase().includes(q) || it.key.toLowerCase().includes(q));
-      if (sort === "name_asc") entries.sort((a, b) => a.name.localeCompare(b.name, "ru"));
+      if (sort === "name_asc") entries.sort((a, b) => a.name.localeCompare(b.name, lang));
       if (sort === "min_asc") entries.sort((a, b) => Math.min(...STORES.map(s => getPrice(a.key, s) ?? 9999)) - Math.min(...STORES.map(s => getPrice(b.key, s) ?? 9999)));
       document.getElementById("catalog-count").textContent = entries.length;
       document.getElementById("catalog-root").innerHTML = `<div class="catalog-grid">${entries.map(it => {
@@ -423,13 +438,13 @@
         const qty = cart[it.key] || 0;
         return `<article class="card">
           <div class="card-top"><div class="card-title">${it.name}</div><span class="unit-pill">${it.unit || "шт."}</span></div>
-          ${promos.map(p => `<div class="promo">Акция ${STORE_NAMES[p.store] || p.store}: ${fmt(p.promoPrice)} ${p.rule || ""}</div>`).join("")}
+          ${promos.map(p => `<div class="promo">${t("promo_lbl")} ${STORE_NAMES[p.store] || p.store}: ${fmt(p.promoPrice)} ${p.rule || ""}</div>`).join("")}
           <div class="prices">${STORES.map(s => {
             const v = getPrice(it.key, s);
             return `<div class="pbox ${minP!==null && v===minP?"best":""}"><small>${STORE_NAMES[s]}</small><b>${fmt(v)}</b></div>`;
           }).join("")}</div>
           <div class="qty-row">
-            <span class="hint">В корзине:</span>
+            <span class="hint">${t("in_cart_lbl")}</span>
             <div class="qty-ctrl">
               <button type="button" class="qty-btn" data-q="${it.key}" data-d="-1">−</button>
               <b>${qty}</b>
@@ -451,7 +466,7 @@
       const days = parseInt(document.getElementById("r-days").value || "1", 10);
       const budgetRaw = document.getElementById("r-budget").value;
       const maxB = budgetRaw ? parseFloat(budgetRaw) : Infinity;
-      document.getElementById("r-daily-hint").textContent = Number.isFinite(maxB) ? `≈ ${fmt(maxB / Math.max(1, days))} / день` : "";
+      document.getElementById("r-daily-hint").textContent = Number.isFinite(maxB) ? `≈ ${fmt(maxB / Math.max(1, days))} / ${t("per_day")}` : "";
       const list = RECIPES.map(r => {
         const scale = (people / (r.basePeople || 2)) * days;
         let total = 0;
@@ -466,32 +481,36 @@
       }).filter(x => !Number.isFinite(maxB) || x.total <= maxB);
       document.getElementById("recipes-root").innerHTML = list.map(({ r, total, perDay, items }) => `
         <article class="card">
-          <div class="card-top"><div class="card-title">${r.title}</div><span class="unit-pill">${people} чел. • ${days} дн.</span></div>
-          <div style="font-weight:700;color:var(--accent);">~${fmt(total)} (${fmt(perDay)}/день)</div>
-          <div class="hint">${items.map(i => `${i.label} ×${i.scaledQty}`).join(", ")}</div>
-          <div style="font-size:0.85rem;">${r.steps}</div>
-          <button type="button" class="btn primary" data-radd="${r.id}">Добавить в корзину</button>
+          <div class="card-top"><div class="card-title">${r.title[lang] || r.title.pl}</div><span class="unit-pill">${people} · ${days}</span></div>
+          <div style="font-weight:700;color:var(--accent);">~${fmt(total)} (${fmt(perDay)}/${t("per_day")})</div>
+          <div class="hint">${items.map(i => `${itemName(i.key)} ×${i.scaledQty}`).join(", ")}</div>
+          <div style="font-size:0.85rem;">${r.steps[lang] || r.steps.pl}</div>
+          <button type="button" class="btn primary" data-radd="${r.id}">${t("add_recipe")}</button>
         </article>
-      `).join("") || `<div class="panel hint">Нет рецептов в пределах бюджета.</div>`;
+      `).join("") || `<div class="panel hint">${t("no_recipes")}</div>`;
       document.querySelectorAll("[data-radd]").forEach(b => b.onclick = () => {
         const item = list.find(x => x.r.id === b.dataset.radd); if (!item) return;
         for (const it of item.items) cart[it.key] = (cart[it.key] || 0) + it.scaledQty;
-        saveCart(); renderCatalog(); updateCartBar(); toast("Ингредиенты добавлены");
+        saveCart(); renderCatalog(); updateCartBar(); toast(t("added_rec"));
       });
     }
     ["r-people", "r-days", "r-budget"].forEach(id => document.getElementById(id).oninput = renderRecipes);
 
-    function renderDeals() {
+    function renderDealsSelect() {
       const sel = document.getElementById("d-key");
-      if (!sel.options.length) sel.innerHTML = Object.entries(CATALOG).map(([k, v]) => `<option value="${k}">${v.name}</option>`).join("");
+      const prev = sel.value;
+      sel.innerHTML = Object.keys(CATALOG).map(k => `<option value="${k}">${itemName(k)}</option>`).join("");
+      if (prev) sel.value = prev;
+    }
+    function renderDeals() {
       const promos = appData.promos || [];
       document.getElementById("deals-count").textContent = promos.length;
       document.getElementById("deals-list").innerHTML = promos.length ? promos.map((p, idx) => `
         <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);">
-          <div><b>${CATALOG[p.key]?.name || p.key}</b> · ${STORE_NAMES[p.store] || p.store} · <span class="promo">${fmt(p.promoPrice)}</span> <small>${p.rule || ""}</small></div>
+          <div><b>${itemName(p.key)}</b> · ${STORE_NAMES[p.store] || p.store} · <span class="promo">${fmt(p.promoPrice)}</span> <small>${p.rule || ""}</small></div>
           <button type="button" class="btn danger" data-del="${idx}">×</button>
         </div>
-      `).join("") : "Нет активных акций";
+      `).join("") : t("no_deals");
       document.querySelectorAll("[data-del]").forEach(b => b.onclick = () => {
         appData.promos.splice(parseInt(b.dataset.del, 10), 1); renderDeals(); renderCatalog(); updateCartBar();
       });
@@ -499,7 +518,7 @@
     document.getElementById("deal-form").onsubmit = e => {
       e.preventDefault(); appData.promos = appData.promos || [];
       appData.promos.push({ key: document.getElementById("d-key").value, store: document.getElementById("d-store").value, promoPrice: parseFloat(document.getElementById("d-price").value), rule: document.getElementById("d-rule").value.trim(), validUntil: "2026-12-31" });
-      e.target.reset(); renderDeals(); renderCatalog(); updateCartBar(); toast("Акция добавлена");
+      e.target.reset(); renderDeals(); renderCatalog(); updateCartBar(); toast(t("deal_added"));
     };
 
     function saveCart() { localStorage.setItem("sk_cart", JSON.stringify(cart)); }
@@ -517,24 +536,24 @@
     }
     function updateCartBar() {
       const { totals, best, count, splitTotal } = calcCart();
-      document.getElementById("open-cart-btn").textContent = `Корзина (${count})`;
-      document.getElementById("cart-best").textContent = count ? `1 магазин: ${STORE_NAMES[best]} ${fmt(totals[best])} · Сплит: ${fmt(splitTotal)}` : "Корзина пуста";
-      document.getElementById("cart-totals").textContent = count ? STORES.map(s => `${STORE_NAMES[s]}: ${fmt(totals[s])}`).join(" • ") : "Добавьте товары или ингредиенты рецептов";
+      document.getElementById("open-cart-btn").textContent = `${t("cart_btn")} (${count})`;
+      document.getElementById("cart-best").textContent = count ? `${t("one_store")}: ${STORE_NAMES[best]} ${fmt(totals[best])} · ${t("split_lbl")}: ${fmt(splitTotal)}` : t("cart_empty");
+      document.getElementById("cart-totals").textContent = count ? STORES.map(s => `${STORE_NAMES[s]}: ${fmt(totals[s])}`).join(" • ") : t("cart_hint");
     }
     function renderCartModal() {
       const { totals, best, split, splitTotal } = calcCart();
-      document.getElementById("split-summary").innerHTML = `<strong>Умный сплит: ${fmt(splitTotal)}</strong> — ` + STORES.map(s => `${STORE_NAMES[s]}: ${fmt(split[s])}`).join(" | ");
-      document.getElementById("modal-best").innerHTML = `Лучший 1 магазин: <b>${STORE_NAMES[best]} (${fmt(totals[best])})</b>`;
+      document.getElementById("split-summary").innerHTML = `<strong>${t("split_lbl")}: ${fmt(splitTotal)}</strong> — ` + STORES.map(s => `${STORE_NAMES[s]}: ${fmt(split[s])}`).join(" | ");
+      document.getElementById("modal-best").innerHTML = `${t("one_store")}: <b>${STORE_NAMES[best]} (${fmt(totals[best])})</b>`;
       const entries = Object.entries(cart).filter(([,q]) => q > 0);
       document.getElementById("cart-items").innerHTML = entries.length ? entries.map(([k, q]) => `
         <div style="display:flex;justify-content:space-between;align-items:center;padding:8px;border:1px solid var(--line);border-radius:10px;">
-          <div><b>${CATALOG[k]?.name || k}</b> <small class="hint">×${q}</small></div>
+          <div><b>${itemName(k)}</b> <small class="hint">×${q}</small></div>
           <div class="qty-ctrl">
             <button type="button" class="qty-btn" data-mq="${k}" data-d="-1">−</button>
             <button type="button" class="qty-btn" data-mq="${k}" data-d="1">+</button>
           </div>
         </div>
-      `).join("") : `<div class="hint">Корзина пуста</div>`;
+      `).join("") : `<div class="hint">${t("cart_empty")}</div>`;
       document.querySelectorAll("[data-mq]").forEach(b => b.onclick = () => {
         const k = b.dataset.mq, d = parseInt(b.dataset.d, 10);
         cart[k] = Math.max(0, (cart[k] || 0) + d); if (!cart[k]) delete cart[k];
@@ -546,8 +565,8 @@
     document.getElementById("close-cart-btn").onclick = () => document.getElementById("cart-modal").classList.remove("open");
     document.getElementById("clear-cart-btn").onclick = () => { cart = {}; saveCart(); renderCatalog(); updateCartBar(); renderCartModal(); };
     document.getElementById("copy-cart-btn").onclick = async () => {
-      const lines = Object.entries(cart).filter(([,q]) => q > 0).map(([k,q]) => `• ${CATALOG[k]?.name || k} ×${q}`);
-      try { await navigator.clipboard.writeText(lines.join("\n")); toast("Список скопирован"); } catch {}
+      const lines = Object.entries(cart).filter(([,q]) => q > 0).map(([k,q]) => `• ${itemName(k)} ×${q}`);
+      try { await navigator.clipboard.writeText(lines.join("\n")); toast(t("copied")); } catch {}
     };
     document.getElementById("custom-item-form").onsubmit = e => {
       e.preventDefault();
@@ -556,10 +575,10 @@
       const p = id => { const v = parseFloat(document.getElementById(id).value); return Number.isFinite(v) ? v : undefined; };
       const b = p("ci-b"), l = p("ci-l"), a = p("ci-a"), fb = b ?? l ?? a ?? 0;
       customItems[key] = { name, biedronka: b ?? fb, lidl: l ?? fb, auchan: a ?? fb, unit: "шт." };
-      CATALOG[key] = { name: name + " (своё)", category: "other" };
+      CATALOG[key] = { pl: name, en: name, uk: name, ru: name, category: "other" };
       localStorage.setItem("sk_custom", JSON.stringify(customItems));
       cart[key] = (cart[key] || 0) + 1; saveCart(); e.target.reset();
-      renderCatalog(); updateCartBar(); renderCartModal();
+      renderDealsSelect(); renderCatalog(); updateCartBar(); renderCartModal();
     };
 
     async function syncPrices() {
@@ -568,18 +587,19 @@
         if (!r.ok) throw new Error(r.status);
         const j = await r.json();
         if (j?.prices) {
-          appData = j;
-          document.getElementById("meta-line").textContent = `Цены обновлены: ${j.updatedAt || "GitHub"} · Biedronka / Lidl / Auchan`;
-          renderCatalog(); renderRecipes(); renderDeals(); updateCartBar(); toast("Цены обновлены");
+          appData = j; lastSyncMode = "remote";
+          applyI18n(); toast(t("updated_remote"));
         }
       } catch {
-        document.getElementById("meta-line").textContent = `Офлайн-база: ${appData.updatedAt || "—"} · Biedronka / Lidl / Auchan`;
+        lastSyncMode = "offline"; applyI18n();
       }
     }
     document.getElementById("sync-btn").onclick = syncPrices;
 
-    for (const [k, v] of Object.entries(customItems)) CATALOG[k] = { name: v.name + " (своё)", category: "other" };
-    renderPlannerControls(); buildPlanner(); renderCatalog(); renderRecipes(); renderDeals(); updateCartBar(); syncPrices();
+    for (const [k, v] of Object.entries(customItems)) CATALOG[k] = { pl: v.name, en: v.name, uk: v.name, ru: v.name, category: "other" };
+    buildPlanner();
+    applyI18n();
+    syncPrices();
   </script>
 </body>
 </html>
