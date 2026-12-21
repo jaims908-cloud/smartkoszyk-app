@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartKoszyk</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #162033;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #22c55e;
+      --accent-dark: #052e16;
+      --blue: #38bdf8;
+      --danger: #ef4444;
+      --border: rgba(148, 163, 184, 0.18);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      padding: 0 0 84px 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: #0b1120;
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .app {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 12px;
+    }
+
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand { display: flex; flex-direction: column; }
+
+    h1 {
+      margin: 0;
+      font-size: 1.3rem;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-top: 2px;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: #0b1324;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 6px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background: var(--accent);
+      color: var(--accent-dark);
+    }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: #bae6fd;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .refresh-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .panel {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .panel.active { display: flex; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .card-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin: 0 0 10px 0;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0b1324;
+      color: var(--text);
+      font-size: 0.96rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 480px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: #0b1324;
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .chip.selected {
+      background: rgba(239, 68, 68, 0.18);
+      border-color: rgba(239, 68, 68, 0.65);
+      color: #fecaca;
+    }
+
+    .pantry-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .row-inline {
+      display: flex;
+      gap: 8px;
+    }
+
+    .row-inline > input,
+    .row-inline > select {
+      flex: 1;
+    }
+
+    .pantry-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-top: 8px;
+    }
+
+    .pantry-item.in-stock {
+      border-color: rgba(34, 197, 94, 0.55);
+      background: rgba(34, 197, 94, 0.08);
+    }
+
+    .pantry-item.blocked {
+      opacity: 0.45;
+      border-style: dashed;
+    }
+
+    .meta { font-size: 0.78rem; color: var(--muted); }
+    .price { font-weight: 700; color: #86efac; }
+
+    .btn {
+      background: var(--accent);
+      color: var(--accent-dark);
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn.secondary {
+      background: #0b1324;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn.small {
+      padding: 7px 11px;
+      font-size: 0.8rem;
+    }
+
+    .btn.full { width: 100%; }
+
+    .recipe-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 10px;
+    }
+
+    .recipe-title {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      color: #bae6fd;
+    }
+
+    .badge.cuisine {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fde68a;
+    }
+
+    .badge.ok {
+      background: rgba(34, 197, 94, 0.18);
+      color: #bbf7d0;
+    }
+
+    .shopping-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .shopping-row:last-child { border-bottom: none; }
+
+    .summary-box {
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .total-val {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #bbf7d0;
+    }
+
+    .note {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 8px 10px 8px;
+      z-index: 100;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 6px 4px;
+      border-radius: 10px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .nav-btn .ico { font-size: 1.2rem; line-height: 1; }
+
+    .nav-btn.active {
+      color: var(--accent);
+      background: rgba(34, 197, 94, 0.12);
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="header-top">
+        <div class="brand">
+          <h1>SmartKoszyk</h1>
+          <div class="subtitle" data-i18n="subtitle">Умная корзина, продукты дома и меню</div>
+        </div>
+        <div class="lang-switch">
+          <button class="lang-btn" data-lang="ru" type="button">RU</button>
+          <button class="lang-btn" data-lang="pl" type="button">PL</button>
+          <button class="lang-btn" data-lang="uk" type="button">UK</button>
+        </div>
+      </div>
+      <div class="status-row">
+        <div id="pricesStatus" class="status-pill">...</div>
+        <button id="refreshPricesBtn" class="refresh-btn" type="button" data-i18n="refreshPrices">↻ Обновить цены</button>
+      </div>
+    </header>
+
+    <!-- 1. План и аллергии -->
+    <section id="tab-plan" class="panel active">
+      <div class="card">
+        <div class="grid-2">
+          <div>
+            <label for="householdInput" data-i18n="householdLabel">Людей в семье (1–8)</label>
+            <input id="householdInput" type="text" inputmode="numeric" placeholder="2" />
+          </div>
+          <div>
+            <label for="goalSelect" data-i18n="goalLabel">Цель питания</label>
+            <select id="goalSelect">
+              <option value="balanced" data-i18n="goalBalanced">Сбалансированное</option>
+              <option value="insulin" data-i18n="goalInsulin">Инсулинорезистентность / низкий ГИ</option>
+              <option value="weightloss" data-i18n="goalWeight">Похудение / лёгкое</option>
+              <option value="gi" data-i18n="goalGi">Щадящее для ЖКТ</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title" data-i18n="allergiesTitle">Аллергии и непереносимость</h2>
+        <div id="allergenChips" class="chips"></div>
+        <div class="note" data-i18n="allergiesHint">Отмеченные продукты автоматически скрываются из рецептов и корзины.</div>
+      </div>
+    </section>
+
+    <!-- 2. Продукты дома -->
+    <section id="tab-pantry" class="panel">
+      <div class="card">
+        <div class="pantry-controls">
+          <input id="searchInput" type="text" data-i18n-placeholder="searchPlaceholder" placeholder="Поиск продукта..." />
+          <div class="row-inline">
+            <select id="categoryFilter"></select>
+            <button id="clearStockBtn" class="btn secondary small" type="button" data-i18n="resetStock">Сбросить</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title" data-i18n="addCustomTitle">Добавить свой продукт</h2>
+        <div class="row-inline">
+          <input id="customNameInput" type="text" data-i18n-placeholder="customNamePh" placeholder="Название" />
+          <input id="customPriceInput" type="number" step="0.1" min="0.1" data-i18n-placeholder="customPricePh" placeholder="zł" style="max-width: 90px;" />
+          <button id="addCustomBtn" class="btn" type="button">+</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div id="pantryList"></div>
+      </div>
+    </section>
+
+    <!-- 3. Рецепты -->
+    <section id="tab-recipes" class="panel">
+      <div class="card">
+        <div class="pantry-controls">
+          <div class="row-inline">
+            <select id="mealFilter"></select>
+            <select id="cuisineFilter"></select>
+          </div>
+          <label class="chip" style="margin: 0;">
+            <input id="onlyReadyRecipes" type="checkbox" />
+            <span data-i18n="onlyReady">Только из того, что есть дома</span>
+          </label>
+        </div>
+        <div id="recipesList"></div>
+      </div>
+    </section>
+
+    <!-- 4. Корзина -->
+    <section id="tab-shopping" class="panel">
+      <div class="card">
+        <div class="row-inline" style="margin-bottom: 10px;">
+          <button id="addMissingFromRecipesBtn" class="btn" type="button" style="flex:1;" data-i18n="addFromRecipes">Добавить из рецептов</button>
+          <button id="copyListBtn" class="btn secondary" type="button" data-i18n="copyList">Копировать</button>
+        </div>
+        <div id="shoppingList"></div>
+      </div>
+
+      <div class="summary-box">
+        <div>
+          <div class="meta" data-i18n="totalLabel">Итого по корзине</div>
+          <div id="shoppingTotal" class="total-val">0.00 zł</div>
+        </div>
+        <div id="shoppingCount" class="meta"></div>
+      </div>
+    </section>
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="plan" type="button">
+      <span class="ico">⚙️</span>
+      <span data-i18n="navPlan">План</span>
+    </button>
+    <button class="nav-btn" data-tab="pantry" type="button">
+      <span class="ico">🏠</span>
+      <span data-i18n="navPantry">Дома</span>
+    </button>
+    <button class="nav-btn" data-tab="recipes" type="button">
+      <span class="ico">🍳</span>
+      <span data-i18n="navRecipes">Рецепты</span>
+    </button>
+    <button class="nav-btn" data-tab="shopping" type="button">
+      <span class="ico">🛒</span>
+      <span data-i18n="navShopping">Корзина</span>
+    </button>
+  </nav>
+
+  <script>
+    const PRICES_URL = "https://raw.githubusercontent.com/jaims908-cloud/smartkoszyk-prices/main/prices.json";
+
+    const I18N = {
+      ru: {
+        subtitle: "Умная корзина, продукты дома и меню",
+        refreshPrices: "↻ Обновить цены",
+        loadingPrices: "Загрузка цен...",
+        pricesUpdated: (n) => `Цены обновлены (${n})`,
+        pricesBase: "Базовые цены PLN",
+        pricesOffline: "Офлайн / базовые цены PLN",
+        householdLabel: "Людей в семье (1–8)",
+        goalLabel: "Цель питания",
+        goalBalanced: "Сбалансированное",
+        goalInsulin: "Инсулинорезистентность / низкий ГИ",
+        goalWeight: "Похудение / лёгкое",
+        goalGi: "Щадящее для ЖКТ",
+        allergiesTitle: "Аллергии и непереносимость",
+        allergiesHint: "Отмеченные продукты автоматически скрываются из рецептов и корзины.",
+        searchPlaceholder: "Поиск продукта...",
+        resetStock: "Сбросить",
+        addCustomTitle: "Добавить свой продукт",
+        customNamePh: "Название",
+        customPricePh: "zł",
+        allCats: "Все категории",
+        allMeals: "Все приёмы пищи",
+        allCuisines: "Все кухни",
+        onlyReady: "Только из того, что есть дома",
+        addFromRecipes: "Добавить из рецептов",
+        copyList: "Копировать",
+        totalLabel: "Итого по корзине",
+        navPlan: "План",
+        navPantry: "Дома",
+        navRecipes: "Рецепты",
+        navShopping: "Корзина",
+        inHome: "Дома ✓",
+        toCart: "В корзину",
+        allergen: "Аллерген",
+        allHome: "Всё дома",
+        needBuy: (n) => `Докупить: ${n}`,
+        addMissingBtn: "Недостающее в корзину",
+        ingredients: "Ингредиенты",
+        noRecipes: "Под текущие фильтры рецептов нет.",
+        emptyCart: "Корзина пока пуста. Добавьте продукты из рецептов или списка.",
+        remove: "Убрать",
+        countMeta: (n, h) => `${n} поз. · на ${h} чел.`,
+        copied: "Список скопирован!",
+        copyTitle: "SmartKoszyk — покупки:",
+        unitKg: "кг",
+        unitPc: "шт."
+      },
+      pl: {
+        subtitle: "Inteligentny koszyk, spiżarnia i menu",
+        refreshPrices: "↻ Odśwież ceny",
+        loadingPrices: "Ładowanie cen...",
+        pricesUpdated: (n) => `Ceny zaktualizowane (${n})`,
+        pricesBase: "Podstawowe ceny PLN",
+        pricesOffline: "Offline / bazowe ceny PLN",
+        householdLabel: "Liczba osób (1–8)",
+        goalLabel: "Cel żywieniowy",
+        goalBalanced: "Zbilansowane",
+        goalInsulin: "Insulinooporność / niski IG",
+        goalWeight: "Odchudzanie / lekkie",
+        goalGi: "Lekkostrawne",
+        allergiesTitle: "Alergie i nietolerancje",
+        allergiesHint: "Wybrane produkty są automatycznie ukrywane w przepisach i koszyku.",
+        searchPlaceholder: "Szukaj produktu...",
+        resetStock: "Wyczyść",
+        addCustomTitle: "Dodaj własny produkt",
+        customNamePh: "Nazwa",
+        customPricePh: "zł",
+        allCats: "Wszystkie kategorie",
+        allMeals: "Wszystkie posiłki",
+        allCuisines: "Wszystkie kuchnie",
+        onlyReady: "Tylko z tego, co mam w domu",
+        addFromRecipes: "Dodaj z przepisów",
+        copyList: "Kopiuj",
+        totalLabel: "Suma koszyka",
+        navPlan: "Plan",
+        navPantry: "W domu",
+        navRecipes: "Przepisy",
+        navShopping: "Koszyk",
+        inHome: "W domu ✓",
+        toCart: "Do koszyka",
+        allergen: "Alergen",
+        allHome: "Wszystko w domu",
+        needBuy: (n) => `Dokupić: ${n}`,
+        addMissingBtn: "Brakujące do koszyka",
+        ingredients: "Składniki",
+        noRecipes: "Brak przepisów dla wybranych filtrów.",
+        emptyCart: "Koszyk jest pusty. Dodaj produkty z przepisów lub listy.",
+        remove: "Usuń",
+        countMeta: (n, h) => `${n} poz. · na ${h} os.`,
+        copied: "Lista skopiowana!",
+        copyTitle: "SmartKoszyk — zakupy:",
+        unitKg: "kg",
+        unitPc: "szt."
+      },
+      uk: {
+        subtitle: "Розумний кошик, продукти вдома та меню",
+        refreshPrices: "↻ Оновити ціни",
+        loadingPrices: "Завантаження цін...",
+        pricesUpdated: (n) => `Ціни оновлено (${n})`,
+        pricesBase: "Базові ціни PLN",
+        pricesOffline: "Офлайн / базові ціни PLN",
+        householdLabel: "Людей у сім’ї (1–8)",
+        goalLabel: "Мета харчування",
+        goalBalanced: "Збалансоване",
+        goalInsulin: "Інсулінорезистентність / низький ГІ",
+        goalWeight: "Схуднення / легке",
+        goalGi: "Щадне для ШКТ",
+        allergiesTitle: "Алергії та непереносимість",
+        allergiesHint: "Позначені продукти автоматично приховуються в рецептах і кошику.",
+        searchPlaceholder: "Пошук продукту...",
+        resetStock: "Скинути",
+        addCustomTitle: "Додати свій продукт",
+        customNamePh: "Назва",
+        customPricePh: "zł",
+        allCats: "Усі категорії",
+        allMeals: "Усі прийоми їжі",
+        allCuisines: "Усі кухні",
+        onlyReady: "Лише з того, що є вдома",
+        addFromRecipes: "Додати з рецептів",
+        copyList: "Копіювати",
+        totalLabel: "Разом у кошику",
+        navPlan: "План",
+        navPantry: "Вдома",
+        navRecipes: "Рецепти",
+        navShopping: "Кошик",
+        inHome: "Вдома ✓",
+        toCart: "До кошика",
+        allergen: "Алерген",
+        allHome: "Все вдома",
+        needBuy: (n) => `Докупити: ${n}`,
+        addMissingBtn: "Недостатнє в кошик",
+        ingredients: "Інгредієнти",
+        noRecipes: "Під поточні фільтри рецептів немає.",
+        emptyCart: "Кошик порожній. Додайте продукти з рецептів або списку.",
+        remove: "Прибрати",
+        countMeta: (n, h) => `${n} поз. · на ${h} ос.`,
+        copied: "Список скопійовано!",
+        copyTitle: "SmartKoszyk — покупки:",
+        unitKg: "кг",
+        unitPc: "шт."
+      }
+    };
+
+    const CATS = [
+      { id: "veg", ru: "Овощи и зелень", pl: "Warzywa", uk: "Овочі та зелень" },
+      { id: "fruit", ru: "Фрукты", pl: "Owoce", uk: "Фрукти" },
+      { id: "meat", ru: "Мясо и птица", pl: "Mięso i drób", uk: "М’ясо та птиця" },
+      { id: "fish", ru: "Рыба", pl: "Ryby", uk: "Риба" },
+      { id: "dairy", ru: "Молочное и яйца", pl: "Nabiał i jaja", uk: "Молочне та яйця" },
+      { id: "grain", ru: "Крупы и макароны", pl: "Kasze i makarony", uk: "Крупи та макарони" },
+      { id: "pantry", ru: "Бакалея и масла", pl: "Spiżarnia i oleje", uk: "Бакалія та олії" },
+      { id: "custom", ru: "Своё", pl: "Własne", uk: "Своє" }
+    ];
+
+    const MEALS = [
+      { id: "breakfast", ru: "Завтрак", pl: "Śniadanie", uk: "Сніданок" },
+      { id: "lunch", ru: "Обед", pl: "Obiad", uk: "Обід" },
+      { id: "dinner", ru: "Ужин", pl: "Kolacja", uk: "Вечеря" },
+      { id: "snack", ru: "Перекус", pl: "Przekąska", uk: "Перекус" }
+    ];
+
+    const CUISINES = [
+      { id: "polish", ru: "Польская", pl: "Polska", uk: "Польська" },
+      { id: "italian", ru: "Итальянская", pl: "Włoska", uk: "Італійська" },
+      { id: "asian", ru: "Азиатская", pl: "Azjatycka", uk: "Азійська" },
+      { id: "mediterranean", ru: "Средиземноморская", pl: "Śródziemnomorska", uk: "Середземноморська" },
+      { id: "home", ru: "Домашняя / славянская", pl: "Domowa / słowiańska", uk: "Домашня / слов’янська" },
+      { id: "fit", ru: "Фитнес / ЗОЖ", pl: "Fit / zdrowa", uk: "Фітнес / ЗСЖ" }
+    ];
+
+    const ALLERGENS = [
+      { id: "lactose", ru: "Лактоза / молочное", pl: "Laktoza / nabiał", uk: "Лактоза / молочне" },
+      { id: "gluten", ru: "Глютен", pl: "Gluten", uk: "Глютен" },
+      { id: "eggs", ru: "Яйца", pl: "Jaja", uk: "Яйця" },
+      { id: "fish", ru: "Рыба и морепродукты", pl: "Ryby i owoce morza", uk: "Риба і морепродукти" },
+      { id: "nuts", ru: "Орехи", pl: "Orzechy", uk: "Горіхи" },
+      { id: "nightshades", ru: "Томаты / паслёновые", pl: "Pomidory / psiankowate", uk: "Томати / пасльонові" }
+    ];
+
+    const DEFAULT_PRODUCTS = [
+      { id: "chicken", ru: "Куриное филе", pl: "Filet z kurczaka", uk: "Куряче філе", cat: "meat", unit: "kg", price: 24.9, allergens: [] },
+      { id: "turkey", ru: "Филе индейки", pl: "Filet z indyka", uk: "Філе індички", cat: "meat", unit: "kg", price: 32.0, allergens: [] },
+      { id: "beef", ru: "Говядина постная", pl: "Wołowina chuda", uk: "Яловичина пісна", cat: "meat", unit: "kg", price: 44.0, allergens: [] },
+      { id: "salmon", ru: "Лосось / форель", pl: "Łosoś / pstrąg", uk: "Лосось / форель", cat: "fish", unit: "kg", price: 69.0, allergens: ["fish"] },
+      { id: "cod", ru: "Треска / минтай", pl: "Dorsz / mintaj", uk: "Тріска / минтай", cat: "fish", unit: "kg", price: 34.0, allergens: ["fish"] },
+      { id: "eggs", ru: "Яйца (10 шт.)", pl: "Jajka (10 szt.)", uk: "Яйця (10 шт.)", cat: "dairy", unit: "pack", price: 11.5, allergens: ["eggs"] },
+      { id: "milk", ru: "Молоко 2%", pl: "Mleko 2%", uk: "Молоко 2%", cat: "dairy", unit: "l", price: 4.2, allergens: ["lactose"] },
+      { id: "yogurt", ru: "Йогурт натуральный", pl: "Jogurt naturalny", uk: "Йогурт натуральний", cat: "dairy", unit: "pc", price: 3.6, allergens: ["lactose"] },
+      { id: "twarog", ru: "Творог / twaróg", pl: "Twaróg", uk: "Сир кисломолочний", cat: "dairy", unit: "pc", price: 6.5, allergens: ["lactose"] },
+      { id: "cheese", ru: "Сыр твёрдый", pl: "Ser żółty", uk: "Сир твердий", cat: "dairy", unit: "pc", price: 9.9, allergens: ["lactose"] },
+      { id: "oats", ru: "Овсяные хлопья", pl: "Płatki owsiane", uk: "Вівсяні пластівці", cat: "grain", unit: "kg", price: 6.8, allergens: ["gluten"] },
+      { id: "buckwheat", ru: "Гречка", pl: "Kasza gryczana", uk: "Гречка", cat: "grain", unit: "kg", price: 7.5, allergens: [] },
+      { id: "rice", ru: "Рис басмати / бурый", pl: "Ryż basmati / brązowy", uk: "Рис басматі / бурий", cat: "grain", unit: "kg", price: 8.5, allergens: [] },
+      { id: "pasta", ru: "Макароны", pl: "Makaron", uk: "Макарони", cat: "grain", unit: "pc", price: 5.2, allergens: ["gluten"] },
+      { id: "bread", ru: "Хлеб цельнозерновой", pl: "Chleb pełnoziarnisty", uk: "Хліб цільнозерновий", cat: "grain", unit: "pc", price: 5.8, allergens: ["gluten"] },
+      { id: "broccoli", ru: "Брокколи", pl: "Brokuły", uk: "Броколі", cat: "veg", unit: "pc", price: 6.9, allergens: [] },
+      { id: "cucumber", ru: "Огурцы", pl: "Ogórki", uk: "Огірки", cat: "veg", unit: "kg", price: 9.5, allergens: [] },
+      { id: "tomato", ru: "Помидоры", pl: "Pomidory", uk: "Помідори", cat: "veg", unit: "kg", price: 11.0, allergens: ["nightshades"] },
+      { id: "pepper", ru: "Перец болгарский", pl: "Papryka", uk: "Перець болгарський", cat: "veg", unit: "kg", price: 13.0, allergens: ["nightshades"] },
+      { id: "carrot", ru: "Морковь", pl: "Marchew", uk: "Морква", cat: "veg", unit: "kg", price: 4.0, allergens: [] },
+      { id: "onion", ru: "Лук репчатый", pl: "Cebula", uk: "Цибуля", cat: "veg", unit: "kg", price: 3.8, allergens: [] },
+      { id: "spinach", ru: "Шпинат / салат", pl: "Szpinak / sałata", uk: "Шпинат / салат", cat: "veg", unit: "pc", price: 6.0, allergens: [] },
+      { id: "potato", ru: "Картофель", pl: "Ziemniaki", uk: "Картопля", cat: "veg", unit: "kg", price: 3.5, allergens: ["nightshades"] },
+      { id: "apple", ru: "Яблоки", pl: "Jabłka", uk: "Яблука", cat: "fruit", unit: "kg", price: 4.9, allergens: [] },
+      { id: "banana", ru: "Бананы", pl: "Banany", uk: "Банани", cat: "fruit", unit: "kg", price: 6.9, allergens: [] },
+      { id: "berries", ru: "Ягоды замороженные", pl: "Owoce leśne mrożone", uk: "Ягоди заморожені", cat: "fruit", unit: "pc", price: 12.5, allergens: [] },
+      { id: "olive_oil", ru: "Оливковое масло", pl: "Oliwa z oliwek", uk: "Оливкова олія", cat: "pantry", unit: "pc", price: 28.0, allergens: [] },
+      { id: "lentils", ru: "Чечевица / нут", pl: "Soczewica / ciecierzyca", uk: "Сочевиця / нут", cat: "pantry", unit: "pc", price: 7.2, allergens: [] },
+      { id: "walnuts", ru: "Орехи грецкие / миндаль", pl: "Orzechy włoskie / migdały", uk: "Горіхи волоські / мигдаль", cat: "pantry", unit: "pc", price: 16.0, allergens: ["nuts"] },
+      { id: "hummus", ru: "Хумус", pl: "Hummus", uk: "Хумус", cat: "pantry", unit: "pc", price: 8.5, allergens: [] }
+    ];
+
+    const RECIPES = [
+      {
+        id: "r1", meal: "breakfast", cuisine: "fit",
+        items: ["oats", "berries", "walnuts"],
+        ru: { title: "Овсянка с ягодами и орехами", steps: "Сварите овсянку на воде или растительном молоке, добавьте ягоды и орехи." },
+        pl: { title: "Owsianka z owocami i orzechami", steps: "Ugotuj płatki owsiane na wodzie lub napoju roślinnym, dodaj owoce i orzechy." },
+        uk: { title: "Вівсянка з ягодами та горіхами", steps: "Зваріть вівсянку на воді або рослинному молоці, додайте ягоди та горіхи." }
+      },
+      {
+        id: "r2", meal: "breakfast", cuisine: "mediterranean",
+        items: ["eggs", "spinach", "olive_oil"],
+        ru: { title: "Омлет со шпинатом", steps: "Обжарьте шпинат на капле масла, влейте яйца и готовьте 4–5 минут." },
+        pl: { title: "Omlet ze szpinakiem", steps: "Podsmaż szpinak na odrobinie oliwy, wlej jajka i smaż pod przykryciem 4–5 min." },
+        uk: { title: "Омлет зі шпинатом", steps: "Обсмажте шпинат на краплі олії, влийте яйця і готуйте 4–5 хвилин." }
+      },
+      {
+        id: "r3", meal: "lunch", cuisine: "fit",
+        items: ["buckwheat", "chicken", "broccoli", "olive_oil"],
+        ru: { title: "Гречка с курицей и брокколи", steps: "Отварите гречку и брокколи, куриное филе обжарьте или запеките с травами." },
+        pl: { title: "Kasza gryczana z kurczakiem i brokułem", steps: "Ugotuj kaszę i brokuły, filet z kurczaka upiecz lub podsmaż z ziołami." },
+        uk: { title: "Гречка з куркою та броколі", steps: "Відваріть гречку та броколі, куряче філе обсмажте або запечіть з травами." }
+      },
+      {
+        id: "r4", meal: "dinner", cuisine: "asian",
+        items: ["salmon", "rice", "cucumber"],
+        ru: { title: "Лосось терияки с рисом и огурцом", steps: "Запеките лосось 15 минут при 190°C, подайте с рисом и свежим огурцом." },
+        pl: { title: "Łosoś z ryżem i ogórkiem", steps: "Piecz łososia 15 min w 190°C, podawaj z ryżem i świeżym ogórkiem." },
+        uk: { title: "Лосось з рисом та огірком", steps: "Запечіть лосось 15 хвилин при 190°C, подайте з рисом та свіжим огірком." }
+      },
+      {
+        id: "r5", meal: "lunch", cuisine: "mediterranean",
+        items: ["lentils", "carrot", "onion", "olive_oil"],
+        ru: { title: "Тушёная чечевица с овощами", steps: "Пассеруйте лук и морковь, добавьте чечевицу и воду, тушите до мягкости." },
+        pl: { title: "Duszona soczewica z warzywami", steps: "Podsmaż cebulę i marchew, dodaj soczewicę i wodę, duś do miękkości." },
+        uk: { title: "Тушкована сочевиця з овочами", steps: "Пасеруйте цибулю та моркву, додайте сочевицю і воду, тушкуйте до м’якості." }
+      },
+      {
+        id: "r6", meal: "snack", cuisine: "polish",
+        items: ["twarog", "apple"],
+        ru: { title: "Творог с яблоком и корицей", steps: "Смешайте творог с нарезанным яблоком и щепоткой корицы." },
+        pl: { title: "Twaróg z jabłkiem i cynamonem", steps: "Wymieszaj twaróg z pokrojonym jabłkiem i szczyptą cynamonu." },
+        uk: { title: "Сир з яблуком і корицею", steps: "Змішайте кисломолочний сир з нарізаним яблуком і дрібкою кориці." }
+      },
+      {
+        id: "r7", meal: "dinner", cuisine: "mediterranean",
+        items: ["turkey", "pepper", "cucumber", "olive_oil"],
+        ru: { title: "Салат с индейкой и перцем", steps: "Нарежьте готовую индейку, перец и огурец, заправьте оливковым маслом." },
+        pl: { title: "Sałatka z indykiem i papryką", steps: "Pokrój ugotowanego indyka, paprykę i ogórka, skrop oliwą." },
+        uk: { title: "Салат з індичкою та перцем", steps: "Наріжте готову індичку, перець і огірок, заправте оливковою олією." }
+      },
+      {
+        id: "r8", meal: "lunch", cuisine: "polish",
+        items: ["chicken", "potato", "carrot", "onion"],
+        ru: { title: "Куриный суп (росол) с овощами", steps: "Сварите куриное филе с морковью и луком 25–30 минут, добавьте картофель и зелень." },
+        pl: { title: "Rosół z kurczaka z warzywami", steps: "Gotuj filet z kurczaka z marchwią i cebulą 25–30 min, dodaj ziemniaki i natkę." },
+        uk: { title: "Курячий суп (росіл) з овочами", steps: "Зваріть куряче філе з морквою та цибулею 25–30 хв, додайте картоплю і зелень." }
+      },
+      {
+        id: "r9", meal: "dinner", cuisine: "polish",
+        items: ["cod", "potato", "carrot", "olive_oil"],
+        ru: { title: "Треска с запечённым картофелем и морковью", steps: "Запеките рыбу с картофелем и морковью в духовке при 190°C около 25 минут." },
+        pl: { title: "Dorsz z pieczonymi ziemniakami i marchwią", steps: "Piecz rybę z ziemniakami i marchwią w 190°C przez ok. 25 minut." },
+        uk: { title: "Тріска із запеченою картоплею та морквою", steps: "Запечіть рибу з картоплею та морквою в духовці при 190°C близько 25 хвилин." }
+      },
+      {
+        id: "r10", meal: "lunch", cuisine: "italian",
+        items: ["pasta", "tomato", "chicken", "cheese", "olive_oil"],
+        ru: { title: "Паста с курицей и томатами", steps: "Отварите пасту, отдельно обжарьте курицу с томатами, смешайте и посыпьте сыром." },
+        pl: { title: "Makaron z kurczakiem i pomidorami", steps: "Ugotuj makaron, podsmaż kurczaka z pomidorami, wymieszaj i posyp serem." },
+        uk: { title: "Паста з куркою та томатами", steps: "Відваріть пасту, окремо обсмажте курку з томатами, змішайте і посипте сиром." }
+      },
+      {
+        id: "r11", meal: "dinner", cuisine: "italian",
+        items: ["chicken", "spinach", "tomato", "olive_oil"],
+        ru: { title: "Курица по-тоскански со шпинатом", steps: "Обжарьте куриное филе с томатами и шпинатом на оливковом масле до готовности." },
+        pl: { title: "Kurczak po toskańsku ze szpinakiem", steps: "Podsmaż filet z kurczaka z pomidorami i szpinakiem na oliwie." },
+        uk: { title: "Курка по-тосканськи зі шпинатом", steps: "Обсмажте куряче філе з томатами та шпинатом на оливковій олії до готовності." }
+      },
+      {
+        id: "r12", meal: "breakfast", cuisine: "italian",
+        items: ["bread", "tomato", "cheese", "olive_oil"],
+        ru: { title: "Брускетта с томатами и сыром", steps: "Подсушите хлеб, сбрызните оливковым маслом, выложите томаты и ломтик сыра." },
+        pl: { title: "Bruschetta z pomidorami i serem", steps: "Opiecz chleb, skrop oliwą, połóż pomidory i plaster sera." },
+        uk: { title: "Брускета з томатами та сиром", steps: "Підсушіть хліб, збризніть оливковою олією, викладіть томати та скибку сиру." }
+      },
+      {
+        id: "r13", meal: "lunch", cuisine: "asian",
+        items: ["rice", "chicken", "broccoli", "carrot", "pepper"],
+        ru: { title: "Вок-боул с курицей и овощами", steps: "Быстро обжарьте курицу, брокколи, морковь и перец, подайте с отварным рисом." },
+        pl: { title: "Wok z kurczakiem i warzywami", steps: "Szybko podsmaż kurczaka, brokuły, marchew i paprykę, podawaj z ryżem." },
+        uk: { title: "Вок-боул з куркою та овочами", steps: "Швидко обсмажте курку, броколі, моркву та перець, подайте з рисом." }
+      },
+      {
+        id: "r14", meal: "dinner", cuisine: "asian",
+        items: ["beef", "rice", "pepper", "onion"],
+        ru: { title: "Говядина с перцем и рисом", steps: "Обжарьте говядину с луком и болгарским перцем на сильном огне, подайте с рисом." },
+        pl: { title: "Wołowina z papryką i ryżem", steps: "Podsmaż wołowinę z cebulą i papryką na dużym ogniu, podawaj z ryżem." },
+        uk: { title: "Яловичина з перцем та рисом", steps: "Обсмажте яловичину з цибулею та перцем на сильному вогні, подайте з рисом." }
+      },
+      {
+        id: "r15", meal: "breakfast", cuisine: "asian",
+        items: ["rice", "eggs", "carrot", "onion"],
+        ru: { title: "Жареный рис с яйцом и овощами", steps: "Обжарьте лук и морковь, добавьте варёный рис, влейте яйцо и быстро перемешайте." },
+        pl: { title: "Smażony ryż z jajkiem i warzywami", steps: "Podsmaż cebulę i marchew, dodaj ryż, wbij jajko i szybko wymieszaj." },
+        uk: { title: "Смажений рис з яйцем та овочами", steps: "Обсмажте цибулю і моркву, додайте варений рис, влийте яйце і швидко перемішайте." }
+      },
+      {
+        id: "r16", meal: "breakfast", cuisine: "home",
+        items: ["twarog", "eggs", "banana"],
+        ru: { title: "Сырники / запеканка с бананом", steps: "Смешайте творог, яйцо и размятый банан, запекайте или жарьте на слабом огне." },
+        pl: { title: "Serniczki z bananem", steps: "Wymieszaj twaróg, jajko i rozgniecionego banana, usmaż lub upiecz." },
+        uk: { title: "Сирники / запіканка з бананом", steps: "Змішайте сир, яйце та розім’ятий банан, запечіть або обсмажте." }
+      },
+      {
+        id: "r17", meal: "lunch", cuisine: "home",
+        items: ["beef", "buckwheat", "onion", "carrot"],
+        ru: { title: "Тушёная говядина с гречкой", steps: "Потушите говядину с луком и морковью до мягкости, подайте с рассыпчатой гречкой." },
+        pl: { title: "Duszona wołowina z kaszą gryczaną", steps: "Duś wołowinę z cebulą i marchwią do miękkości, podawaj z kaszą gryczaną." },
+        uk: { title: "Тушкована яловичина з гречкою", steps: "Потушкуйте яловичину з цибулею та морквою до м’якості, подайте з гречкою." }
+      },
+      {
+        id: "r18", meal: "snack", cuisine: "mediterranean",
+        items: ["hummus", "carrot", "cucumber", "pepper"],
+        ru: { title: "Овощные палочки с хумусом", steps: "Нарежьте морковь, огурец и перец соломкой, подайте с хумусом." },
+        pl: { title: "Warzywa w słupkach z hummusem", steps: "Pokrój marchew, ogórka i paprykę w słupki, podawaj z hummusem." },
+        uk: { title: "Овочеві палички з хумусом", steps: "Наріжте моркву, огірок і перець соломкою, подайте з хумусом." }
+      },
+      {
+        id: "r19", meal: "snack", cuisine: "fit",
+        items: ["yogurt", "berries", "walnuts"],
+        ru: { title: "Йогурт с ягодами и орехами", steps: "Выложите в миску натуральный йогурт, добавьте ягоды и горсть орехов." },
+        pl: { title: "Jogurt z owocami i orzechami", steps: "Nałóż jogurt naturalny do miski, dodaj owoce i garść orzechów." },
+        uk: { title: "Йогурт з ягодами та горіхами", steps: "Викладіть у миску натуральний йогурт, додайте ягоди та жменю горіхів." }
+      },
+      {
+        id: "r20", meal: "breakfast", cuisine: "fit",
+        items: ["oats", "banana", "milk"],
+        ru: { title: "Овсянка с бананом на молоке", steps: "Отварите хлопья на молоке 5–7 минут, сверху выложите кружочки банана." },
+        pl: { title: "Owsianka z bananem na mleku", steps: "Gotuj płatki na mleku 5–7 min, na wierzchu połóż plasterki banana." },
+        uk: { title: "Вівсянка з бананом на молоці", steps: "Зваріть пластівці на молоці 5–7 хв, зверху викладіть кружальця банана." }
+      }
+    ];
+
+    const state = {
+      lang: "ru",
+      household: 2,
+      goal: "balanced",
+      allergens: [],
+      inStock: [],
+      customProducts: [],
+      shoppingManual: []
+    };
+
+    let priceStatusMode = "loading";
+    let priceUpdatedCount = 0;
+
+    function t(key) { return (I18N[state.lang] || I18N.ru)[key]; }
+    function pName(p) { return p[state.lang] || p.ru || p.name || ""; }
+    function catName(catId) {
+      const c = CATS.find((x) => x.id === catId);
+      return c ? c[state.lang] : catId;
+    }
+    function mealName(mealId) {
+      const m = MEALS.find((x) => x.id === mealId);
+      return m ? m[state.lang] : mealId;
+    }
+    function cuisineName(cId) {
+      const c = CUISINES.find((x) => x.id === cId);
+      return c ? c[state.lang] : cId;
+    }
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem("smartkoszyk_state_v3") || "{}");
+        if (["ru", "pl", "uk"].includes(saved.lang)) state.lang = saved.lang;
+        if (saved.household >= 1 && saved.household <= 8) state.household = saved.household;
+        if (saved.goal) state.goal = saved.goal;
+        if (Array.isArray(saved.allergens)) state.allergens = saved.allergens;
+        if (Array.isArray(saved.inStock)) state.inStock = saved.inStock;
+        if (Array.isArray(saved.customProducts)) state.customProducts = saved.customProducts;
+        if (Array.isArray(saved.shoppingManual)) state.shoppingManual = saved.shoppingManual;
+      } catch (_) {}
+    }
+
+    function saveState() {
+      localStorage.setItem("smartkoszyk_state_v3", JSON.stringify(state));
+    }
+
+    function allProducts() { return [...DEFAULT_PRODUCTS, ...state.customProducts]; }
+    function hasAllergen(product) {
+      return (product.allergens || []).some((a) => state.allergens.includes(a));
+    }
+
+    function updatePriceStatusUI() {
+      const el = document.getElementById("pricesStatus");
+      if (priceStatusMode === "loading") el.textContent = t("loadingPrices");
+      else if (priceStatusMode === "updated") el.textContent = t("pricesUpdated")(priceUpdatedCount);
+      else if (priceStatusMode === "base") el.textContent = t("pricesBase");
+      else el.textContent = t("pricesOffline");
+    }
+
+    async function loadExternalPrices() {
+      priceStatusMode = "loading";
+      updatePriceStatusUI();
+      try {
+        const res = await fetch(PRICES_URL + "?t=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        const map = data.prices || data || {};
+        let updated = 0;
+        for (const p of DEFAULT_PRODUCTS) {
+          const val = map[p.id] ?? map[p.ru] ?? map[p.pl];
+          if (typeof val === "number" && val > 0) {
+            p.price = val;
+            updated++;
+          }
+        }
+        priceUpdatedCount = updated;
+        priceStatusMode = updated > 0 ? "updated" : "base";
+      } catch (_) {
+        priceStatusMode = "offline";
+      }
+      renderAll();
+    }
+
+    function applyStaticI18n() {
+      document.documentElement.lang = state.lang;
+      document.querySelectorAll(".lang-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.lang === state.lang);
+      });
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const k = el.dataset.i18n;
+        if (typeof t(k) === "string") el.textContent = t(k);
+      });
+      document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+        const k = el.dataset.i18nPlaceholder;
+        if (typeof t(k) === "string") el.placeholder = t(k);
+      });
+
+      const catSel = document.getElementById("categoryFilter");
+      const curCat = catSel.value || "all";
+      catSel.innerHTML = `<option value="all">${t("allCats")}</option>` +
+        CATS.map((c) => `<option value="${c.id}">${c[state.lang]}</option>`).join("");
+      catSel.value = curCat;
+
+      const mealSel = document.getElementById("mealFilter");
+      const curMeal = mealSel.value || "all";
+      mealSel.innerHTML = `<option value="all">${t("allMeals")}</option>` +
+        MEALS.map((m) => `<option value="${m.id}">${m[state.lang]}</option>`).join("");
+      mealSel.value = curMeal;
+
+      const cuiSel = document.getElementById("cuisineFilter");
+      const curCui = cuiSel.value || "all";
+      cuiSel.innerHTML = `<option value="all">${t("allCuisines")}</option>` +
+        CUISINES.map((c) => `<option value="${c.id}">${c[state.lang]}</option>`).join("");
+      cuiSel.value = curCui;
+
+      updatePriceStatusUI();
+    }
+
+    function renderAllergens() {
+      const box = document.getElementById("allergenChips");
+      box.innerHTML = "";
+      for (const a of ALLERGENS) {
+        const selected = state.allergens.includes(a.id);
+        const el = document.createElement("div");
+        el.className = "chip" + (selected ? " selected" : "");
+        el.textContent = (selected ? "✕ " : "") + a[state.lang];
+        el.onclick = () => {
+          state.allergens = selected
+            ? state.allergens.filter((x) => x !== a.id)
+            : [...state.allergens, a.id];
+          saveState();
+          renderAll();
+        };
+        box.appendChild(el);
+      }
+    }
+
+    function renderPantry() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const cat = document.getElementById("categoryFilter").value;
+      const box = document.getElementById("pantryList");
+      box.innerHTML = "";
+
+      const list = allProducts().filter((p) => {
+        const matchQ = !q || pName(p).toLowerCase().includes(q);
+        const matchCat = cat === "all" || p.cat === cat;
+        return matchQ && matchCat;
+      });
+
+      for (const p of list) {
+        const blocked = hasAllergen(p);
+        const inStock = state.inStock.includes(p.id);
+        const item = document.createElement("div");
+        item.className = "pantry-item" + (inStock ? " in-stock" : "") + (blocked ? " blocked" : "");
+        item.innerHTML = `
+          <div>
+            <div style="font-weight:600;">${pName(p)}</div>
+            <div class="meta">${catName(p.cat)} · <span class="price">${p.price.toFixed(2)} zł</span></div>
+          </div>
+          <button class="btn small ${inStock ? "" : "secondary"}" type="button">
+            ${blocked ? t("allergen") : inStock ? t("inHome") : t("toCart")}
+          </button>
+        `;
+        item.querySelector("button").onclick = () => {
+          if (blocked) return;
+          if (inStock) {
+            state.inStock = state.inStock.filter((id) => id !== p.id);
+          } else {
+            state.inStock.push(p.id);
+            state.shoppingManual = state.shoppingManual.filter((id) => id !== p.id);
+          }
+          saveState();
+          renderPantry();
+          renderRecipes();
+          renderShopping();
+        };
+        box.appendChild(item);
+      }
+    }
+
+    function renderRecipes() {
+      const meal = document.getElementById("mealFilter").value;
+      const cuisine = document.getElementById("cuisineFilter").value;
+      const onlyReady = document.getElementById("onlyReadyRecipes").checked;
+      const box = document.getElementById("recipesList");
+      box.innerHTML = "";
+
+      const productsById = Object.fromEntries(allProducts().map((p) => [p.id, p]));
+      const filtered = RECIPES.filter((r) => {
+        if (meal !== "all" && r.meal !== meal) return false;
+        if (cuisine !== "all" && r.cuisine !== cuisine) return false;
+        const hasBlocked = r.items.some((id) => productsById[id] && hasAllergen(productsById[id]));
+        if (hasBlocked) return false;
+        const missing = r.items.filter((id) => !state.inStock.includes(id));
+        if (onlyReady && missing.length > 0) return false;
+        return true;
+      });
+
+      if (!filtered.length) {
+        box.innerHTML = `<div class="note">${t("noRecipes")}</div>`;
+        return;
+      }
+
+      for (const r of filtered) {
+        const missing = r.items.filter((id) => !state.inStock.includes(id));
+        const info = r[state.lang] || r.ru;
+        const card = document.createElement("div");
+        card.className = "recipe-card";
+        card.innerHTML = `
+          <div class="recipe-title">${info.title}</div>
+          <div class="badges">
+            <span class="badge">${mealName(r.meal)}</span>
+            <span class="badge cuisine">${cuisineName(r.cuisine)}</span>
+            <span class="badge ${missing.length === 0 ? "ok" : ""}">
+              ${missing.length === 0 ? t("allHome") : t("needBuy")(missing.length)}
+            </span>
+          </div>
+          <div class="note"><strong>${t("ingredients")}:</strong> ${r.items.map((id) => productsById[id] ? pName(productsById[id]) : id).join(", ")}</div>
+          <div class="note">${info.steps}</div>
+          ${missing.length > 0 ? `<button class="btn small full" style="margin-top:10px;" type="button">${t("addMissingBtn")}</button>` : ""}
+        `;
+        const btn = card.querySelector("button");
+        if (btn) {
+          btn.onclick = () => {
+            for (const id of missing) {
+              if (!state.shoppingManual.includes(id)) state.shoppingManual.push(id);
+            }
+            saveState();
+            renderShopping();
+            switchTab("shopping");
+          };
+        }
+        box.appendChild(card);
+      }
+    }
+
+    function renderShopping() {
+      const box = document.getElementById("shoppingList");
+      const productsById = Object.fromEntries(allProducts().map((p) => [p.id, p]));
+      const ids = [...new Set(state.shoppingManual)].filter((id) => {
+        const p = productsById[id];
+        return p && !hasAllergen(p) && !state.inStock.includes(id);
+      });
+
+      box.innerHTML = "";
+      let total = 0;
+      const mult = Math.max(1, Math.min(8, state.household || 1));
+
+      if (!ids.length) {
+        box.innerHTML = `<div class="note">${t("emptyCart")}</div>`;
+      } else {
+        for (const id of ids) {
+          const p = productsById[id];
+          const qty = p.unit === "kg" ? `${(0.25 * mult).toFixed(2)} ${t("unitKg")}` : `${mult} ${t("unitPc")}`;
+          const rowPrice = p.price * (p.unit === "kg" ? Math.max(0.5, 0.25 * mult) : 1);
+          total += rowPrice;
+
+          const row = document.createElement("div");
+          row.className = "shopping-row";
+          row.innerHTML = `
+            <div>
+              <strong>${pName(p)}</strong>
+              <div class="meta">${qty} · ~${rowPrice.toFixed(2)} zł</div>
+            </div>
+            <button class="btn small secondary" type="button">${t("remove")}</button>
+          `;
+          row.querySelector("button").onclick = () => {
+            state.shoppingManual = state.shoppingManual.filter((x) => x !== id);
+            saveState();
+            renderShopping();
+          };
+          box.appendChild(row);
+        }
+      }
+
+      document.getElementById("shoppingTotal").textContent = `${total.toFixed(2)} zł`;
+      document.getElementById("shoppingCount").textContent = t("countMeta")(ids.length, mult);
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabId));
+      document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("active", p.id === "tab-" + tabId));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderAll() {
+      applyStaticI18n();
+      const hhInput = document.getElementById("householdInput");
+      if (document.activeElement !== hhInput) hhInput.value = String(state.household);
+      document.getElementById("goalSelect").value = state.goal;
+      renderAllergens();
+      renderPantry();
+      renderRecipes();
+      renderShopping();
+    }
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.onclick = () => {
+        state.lang = btn.dataset.lang;
+        saveState();
+        renderAll();
+      };
+    });
+
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.onclick = () => switchTab(btn.dataset.tab);
+    });
+
+    document.getElementById("refreshPricesBtn").addEventListener("click", loadExternalPrices);
+
+    const hhInput = document.getElementById("householdInput");
+    hhInput.addEventListener("input", () => {
+      const digits = hhInput.value.replace(/\D/g, "");
+      if (digits === "") return;
+      const n = Number(digits);
+      if (n >= 1 && n <= 8) {
+        state.household = n;
+        saveState();
+        renderShopping();
+      }
+    });
+    hhInput.addEventListener("blur", () => {
+      const n = Number(hhInput.value.replace(/\D/g, ""));
+      state.household = Number.isFinite(n) && n >= 1 ? Math.min(8, n) : 1;
+      hhInput.value = String(state.household);
+      saveState();
+      renderShopping();
+    });
+
+    document.getElementById("goalSelect").addEventListener("change", (e) => {
+      state.goal = e.target.value;
+      saveState();
+      renderRecipes();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", renderPantry);
+    document.getElementById("categoryFilter").addEventListener("change", renderPantry);
+    document.getElementById("mealFilter").addEventListener("change", renderRecipes);
+    document.getElementById("cuisineFilter").addEventListener("change", renderRecipes);
+    document.getElementById("onlyReadyRecipes").addEventListener("change", renderRecipes);
+
+    document.getElementById("clearStockBtn").addEventListener("click", () => {
+      state.inStock = [];
+      saveState();
+      renderPantry();
+      renderRecipes();
+      renderShopping();
+    });
+
+    document.getElementById("addCustomBtn").addEventListener("click", () => {
+      const name = document.getElementById("customNameInput").value.trim();
+      const price = parseFloat(document.getElementById("customPriceInput").value);
+      if (!name) return;
+      const id = "custom_" + Date.now();
+      state.customProducts.push({
+        id,
+        ru: name,
+        pl: name,
+        uk: name,
+        cat: "custom",
+        unit: "pc",
+        price: Number.isFinite(price) && price > 0 ? price : 10.0,
+        allergens: []
+      });
+      state.inStock.push(id);
+      document.getElementById("customNameInput").value = "";
+      document.getElementById("customPriceInput").value = "";
+      saveState();
+      renderPantry();
+      renderRecipes();
+    });
+
+    document.getElementById("addMissingFromRecipesBtn").addEventListener("click", () => {
+      const productsById = Object.fromEntries(allProducts().map((p) => [p.id, p]));
+      for (const r of RECIPES) {
+        if (r.items.some((id) => productsById[id] && hasAllergen(productsById[id]))) continue;
+        for (const id of r.items) {
+          if (!state.inStock.includes(id) && !state.shoppingManual.includes(id)) {
+            state.shoppingManual.push(id);
+          }
+        }
+      }
+      saveState();
+      renderShopping();
+    });
+
+    document.getElementById("copyListBtn").addEventListener("click", async () => {
+      const rows = [...document.querySelectorAll("#shoppingList .shopping-row strong")].map((el) => "• " + el.textContent);
+      if (!rows.length) return;
+      try {
+        await navigator.clipboard.writeText(t("copyTitle") + "\n" + rows.join("\n"));
+        alert(t("copied"));
+      } catch (_) {}
+    });
+
+    loadState();
+    renderAll();
+    loadExternalPrices();
+  </script>
+</body>
+</html>
