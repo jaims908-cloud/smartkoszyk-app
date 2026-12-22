@@ -1,9 +1,10 @@
+
 name: Update recipes.json
 
 on:
   schedule:
-    - cron: "0 6 * * *"   # каждый день в 06:00 UTC
-  workflow_dispatch:       # добавляет кнопку ручного запуска в GitHub
+    - cron: "0 6 * * 1" # Каждые понедельник в 06:00 UTC
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -20,7 +21,9 @@ jobs:
       - run: python scraper.py
       - run: |
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add recipes.json
-          git diff --staged --quiet || git commit -m "Update recipes.json"
-          git push
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: update hearty recipes.json"
+            git push
+          fi
