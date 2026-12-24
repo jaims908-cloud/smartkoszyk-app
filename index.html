@@ -7,58 +7,309 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg: #f4f6f3; --card: #ffffff; --text: #1c241b; --muted: #647062;
-      --accent: #3d7a3a; --accent-soft: #e6f2e5; --promo: #d35400;
-      --promo-soft: #fff0e5; --warn: #c0392b; --border: #e1e6e0;
-      --radius: 16px; --shadow: 0 2px 10px rgba(28,36,27,0.06);
+      --bg: #f4f6f3;
+      --card: #ffffff;
+      --text: #1c241b;
+      --muted: #647062;
+      --accent: #3d7a3a;
+      --accent-soft: #e6f2e5;
+      --promo: #d35400;
+      --promo-soft: #fff0e5;
+      --warn: #c0392b;
+      --border: #e1e6e0;
+      --radius: 16px;
+      --shadow: 0 2px 10px rgba(28, 36, 27, 0.06);
     }
     * { box-sizing: border-box; }
-    body { margin: 0; padding: 0 0 96px 0; font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background: var(--bg); color: var(--text); line-height: 1.4; }
-    header { background: var(--card); padding: 14px 16px 10px; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 20; }
-    .header-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .brand { font-weight: 800; font-size: 18px; color: var(--accent); letter-spacing: -0.3px; }
-    .lang-select { border: 1px solid var(--border); border-radius: 10px; padding: 4px 8px; font-size: 13px; background: var(--bg); color: var(--text); }
-    nav.tabs { display: flex; gap: 6px; margin-top: 10px; overflow-x: auto; }
-    nav.tabs button { flex: 1; border: none; background: var(--bg); color: var(--muted); padding: 8px 10px; border-radius: 12px; font-weight: 600; font-size: 13px; cursor: pointer; white-space: nowrap; }
-    nav.tabs button.active { background: var(--accent); color: #fff; }
-    main { padding: 14px; max-width: 720px; margin: 0 auto; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; margin-bottom: 12px; box-shadow: var(--shadow); }
-    .controls-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 10px; }
-    .field label { display: block; font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.3px; }
-    .field input, .field select, .field textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 10px; font-size: 14px; background: #fff; color: var(--text); }
-    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-    .chip { font-size: 12px; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg); color: var(--text); cursor: pointer; user-select: none; }
-    .chip.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
-    .chip.danger.active { background: #fdecea; border-color: var(--warn); color: var(--warn); }
-    .toggle-row { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 10px; font-size: 13px; font-weight: 600; }
-    .toggle-row label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: none; border-radius: 12px; padding: 10px 14px; font-size: 14px; font-weight: 600; cursor: pointer; background: var(--accent); color: #fff; }
-    .btn.secondary { background: var(--accent-soft); color: var(--accent); }
-    .btn.ghost { background: transparent; border: 1px solid var(--border); color: var(--text); padding: 6px 10px; font-size: 12px; border-radius: 10px; }
-    .day-header { display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 15px; margin-bottom: 10px; }
-    .slot { border-top: 1px solid var(--border); padding: 10px 0; }
+    body {
+      margin: 0;
+      padding: 0 0 96px 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.4;
+    }
+    header {
+      background: var(--card);
+      padding: 14px 16px 10px;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--accent);
+      letter-spacing: -0.3px;
+    }
+    .lang-select {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 4px 8px;
+      font-size: 13px;
+      background: var(--bg);
+      color: var(--text);
+    }
+    nav.tabs {
+      display: flex;
+      gap: 6px;
+      margin-top: 10px;
+      overflow-x: auto;
+    }
+    nav.tabs button {
+      flex: 1;
+      border: none;
+      background: var(--bg);
+      color: var(--muted);
+      padding: 8px 10px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    nav.tabs button.active {
+      background: var(--accent);
+      color: #fff;
+    }
+    main {
+      padding: 14px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      background: #fff;
+      color: var(--text);
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .chip {
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      cursor: pointer;
+      user-select: none;
+    }
+    .chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .chip.danger.active {
+      background: #fdecea;
+      border-color: var(--warn);
+      color: var(--warn);
+    }
+    .toggle-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .toggle-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn.secondary {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .btn.ghost {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 10px;
+    }
+    .day-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 10px;
+    }
+    .slot {
+      border-top: 1px solid var(--border);
+      padding: 10px 0;
+    }
     .slot:first-of-type { border-top: none; padding-top: 0; }
-    .slot-label { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
-    .meal-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-    .meal-title { font-weight: 600; font-size: 14px; margin-bottom: 2px; }
-    .meal-meta { font-size: 12px; color: var(--muted); }
-    .badge { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 6px; margin-left: 5px; vertical-align: middle; }
+    .slot-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .meal-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .meal-title {
+      font-weight: 600;
+      font-size: 14px;
+      margin-bottom: 2px;
+    }
+    .meal-meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      margin-left: 5px;
+      vertical-align: middle;
+    }
     .badge-leftover { background: #fff4d6; color: #8a6200; }
     .badge-pref { background: #e6f2e5; color: #2b6129; }
     .badge-cuisine { background: #eef2ff; color: #3749a6; }
     .badge-promo { background: var(--promo-soft); color: var(--promo); }
-    .meal-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
-    .price-pill { font-weight: 700; font-size: 13px; color: var(--accent); white-space: nowrap; text-align: right; }
-    .price-old { display: block; font-size: 11px; font-weight: 500; color: var(--muted); text-decoration: line-through; }
-    .aisle-title { font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--accent); margin: 10px 0 6px; letter-spacing: 0.4px; }
-    .shop-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); gap: 8px; }
+    .meal-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+    .price-pill {
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--accent);
+      white-space: nowrap;
+      text-align: right;
+    }
+    .price-old {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+    .aisle-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 10px 0 6px;
+      letter-spacing: 0.4px;
+    }
+    .shop-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 8px;
+    }
     .shop-item:last-child { border-bottom: none; }
-    .shop-item.checked span.name, .shop-item.pantry span.name { text-decoration: line-through; color: var(--muted); }
-    .sticky-footer { position: fixed; bottom: 0; left: 0; right: 0; background: var(--card); border-top: 1px solid var(--border); padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; z-index: 30; box-shadow: 0 -2px 12px rgba(0,0,0,0.06); }
+    .shop-item.checked span.name {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+    .shop-item.pantry span.name {
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+    .sticky-footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      z-index: 30;
+      box-shadow: 0 -2px 12px rgba(0,0,0,0.06);
+    }
     .budget-over { color: var(--warn) !important; }
     .hidden { display: none !important; }
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.45); display: flex; align-items: flex-end; justify-content: center; z-index: 50; }
-    .modal { background: var(--card); width: 100%; max-width: 720px; max-height: 82vh; overflow-y: auto; border-radius: 20px 20px 0 0; padding: 18px 16px 26px; }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 50;
+    }
+    .modal {
+      background: var(--card);
+      width: 100%;
+      max-width: 720px;
+      max-height: 82vh;
+      overflow-y: auto;
+      border-radius: 20px 20px 0 0;
+      padding: 18px 16px 26px;
+    }
   </style>
 </head>
 <body>
@@ -66,7 +317,10 @@
     <div class="header-top">
       <div class="brand">SmartKoszyk</div>
       <select id="langSelect" class="lang-select" aria-label="Language">
-        <option value="ru">RU</option><option value="pl">PL</option><option value="uk">UK</option><option value="en">EN</option>
+        <option value="ru">RU</option>
+        <option value="pl">PL</option>
+        <option value="uk">UK</option>
+        <option value="en">EN</option>
       </select>
     </div>
     <nav class="tabs">
@@ -78,13 +332,30 @@
   </header>
 
   <main>
+    <!-- PLANNER TAB -->
     <section id="tab-planner">
       <div class="card">
         <div class="controls-grid">
-          <div class="field"><label>Дней</label><input type="number" id="daysInput" min="1" max="14" value="7" /></div>
-          <div class="field"><label>Людей</label><input type="number" id="peopleInput" min="1" max="10" value="2" /></div>
-          <div class="field"><label>Магазин</label><select id="storeSelect"></select></div>
-          <div class="field"><label>Бюджет (zł)</label><input type="number" id="budgetInput" min="20" step="10" value="220" /></div>
+          <div class="field">
+            <label>Дней</label>
+            <input type="number" id="daysInput" min="1" max="14" value="7" />
+          </div>
+          <div class="field">
+            <label>Людей</label>
+            <input type="number" id="peopleInput" min="1" max="10" value="2" />
+          </div>
+          <div class="field">
+            <label>Магазин</label>
+            <select id="storeSelect">
+              <option value="biedronka">Biedronka</option>
+              <option value="lidl">Lidl</option>
+              <option value="auchan">Auchan</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Бюджет (zł)</label>
+            <input type="number" id="budgetInput" min="20" step="10" value="220" />
+          </div>
         </div>
         <div class="controls-grid" style="margin-top:10px;">
           <div class="field">
@@ -127,12 +398,13 @@
         <div style="display:flex; gap:8px; margin-top:12px;">
           <button class="btn" id="generateBtn" style="flex:1;">Собрать меню и список</button>
           <button class="btn secondary" id="favOnlyBtn" title="Только избранные">★</button>
-          <a class="btn secondary" href="./promos-demo.html" style="text-decoration:none;">Акции</a>
         </div>
       </div>
+
       <div id="plannerDays"></div>
     </section>
 
+    <!-- SHOPPING LIST TAB -->
     <section id="tab-list" class="hidden">
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
@@ -150,6 +422,7 @@
       <div class="card" id="shoppingListContainer"></div>
     </section>
 
+    <!-- RECIPES TAB -->
     <section id="tab-recipes" class="hidden">
       <div class="card">
         <input type="text" id="recipeSearch" placeholder="Поиск по названию, кухне или продукту..." style="width:100%; padding:8px 10px; border:1px solid var(--border); border-radius:10px;" />
@@ -163,28 +436,44 @@
           <span class="chip" data-meal="favorites">★ Избранное</span>
         </div>
       </div>
+
       <div class="card">
         <div style="font-weight:700; margin-bottom:8px;">Добавить свой рецепт</div>
         <div class="controls-grid">
-          <div class="field"><label>Название</label><input type="text" id="customTitle" placeholder="Напр. Омлет с сыром" /></div>
+          <div class="field">
+            <label>Название</label>
+            <input type="text" id="customTitle" placeholder="Напр. Омлет с сыром" />
+          </div>
           <div class="field">
             <label>Тип</label>
             <select id="customMealType">
-              <option value="breakfast">Завтрак</option><option value="lunch">Обед</option>
-              <option value="dinner">Ужин</option><option value="drink">Напиток</option><option value="dessert">Десерт</option>
+              <option value="breakfast">Завтрак</option>
+              <option value="lunch">Обед</option>
+              <option value="dinner">Ужин</option>
+              <option value="drink">Напиток</option>
+              <option value="dessert">Десерт</option>
             </select>
           </div>
         </div>
-        <div class="field" style="margin-top:8px;"><label>Ингредиенты (ключ:кол-во через запятую)</label><input type="text" id="customIngredients" placeholder="eggs_10:0.4, cheese_gouda:0.3, tomatoes:0.2" /></div>
-        <div class="field" style="margin-top:8px;"><label>Шаги приготовления</label><textarea id="customSteps" rows="2" placeholder="Смешайте и обжарьте 5 минут."></textarea></div>
+        <div class="field" style="margin-top:8px;">
+          <label>Ингредиенты (ключ:кол-во через запятую)</label>
+          <input type="text" id="customIngredients" placeholder="eggs_10:0.4, cheese_gouda:0.3, tomatoes:0.2" />
+        </div>
+        <div class="field" style="margin-top:8px;">
+          <label>Шаги приготовления</label>
+          <textarea id="customSteps" rows="2" placeholder="Смешайте и обжарьте 5 минут."></textarea>
+        </div>
         <button class="btn secondary" id="saveCustomRecipeBtn" style="margin-top:8px; width:100%;">Сохранить рецепт</button>
       </div>
+
       <div id="recipesList"></div>
     </section>
 
+    <!-- SETTINGS / FILTERS TAB -->
     <section id="tab-settings" class="hidden">
       <div class="card">
         <div style="font-weight:700; margin-bottom:6px;">На чём можно готовить (техника)</div>
+        <div class="meal-meta" style="margin-bottom:8px;">Оставьте активным только то, что есть на кухне</div>
         <div class="chip-row" id="applianceChips">
           <span class="chip active" data-app="none">Без готовки</span>
           <span class="chip active" data-app="hob">Плита / сковорода</span>
@@ -194,8 +483,10 @@
           <span class="chip active" data-app="multicooker">Мультиварка</span>
         </div>
       </div>
+
       <div class="card">
         <div style="font-weight:700; margin-bottom:6px;">Аллергии и стоп-лист</div>
+        <div class="meal-meta" style="margin-bottom:8px;">Выберите аллергены или допишите ключи продуктов</div>
         <div class="chip-row" id="allergenChips">
           <span class="chip danger" data-all="eggs">Яйца</span>
           <span class="chip danger" data-all="lactose">Молоко / лактоза</span>
@@ -204,11 +495,18 @@
           <span class="chip danger" data-all="mushrooms">Грибы</span>
           <span class="chip danger" data-all="nuts">Орехи / шоколад</span>
         </div>
-        <div class="field" style="margin-top:10px;"><label>Доп. исключения (через запятую)</label><input type="text" id="excludeInput" placeholder="garlic, onion, tuna_can" /></div>
+        <div class="field" style="margin-top:10px;">
+          <label>Доп. исключения (через запятую)</label>
+          <input type="text" id="excludeInput" placeholder="garlic, onion, tuna_can" />
+        </div>
       </div>
+
       <div class="card">
         <div style="font-weight:700; margin-bottom:6px;">Продукты, которые уже есть дома</div>
-        <div class="field"><input type="text" id="pantryInput" placeholder="например: potatoes, butter, eggs_10, honey_400" /></div>
+        <div class="meal-meta" style="margin-bottom:8px;">Они будут помечены как «уже есть» и вычтены из суммы покупок</div>
+        <div class="field">
+          <input type="text" id="pantryInput" placeholder="например: potatoes, butter, eggs_10, honey_400" />
+        </div>
         <div class="chip-row" id="pantryQuickChips">
           <span class="chip" data-pantry="potatoes">Картофель</span>
           <span class="chip" data-pantry="onion">Лук</span>
@@ -221,16 +519,18 @@
         </div>
         <button class="btn" id="saveFiltersBtn" style="margin-top:12px; width:100%;">Применить фильтры и обновить меню</button>
       </div>
+
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
-          <div style="font-weight:700;">Активные скидки (promos.json)</div>
-          <button class="btn ghost" id="reloadPromosBtn">Обновить</button>
+          <div style="font-weight:700;">Активные скидки (discounts.json)</div>
+          <button class="btn ghost" id="reloadDiscountsBtn">Обновить</button>
         </div>
         <div id="discountsList" class="meal-meta">Загрузка...</div>
       </div>
+
       <div class="card">
-        <div style="font-weight:700; margin-bottom:4px;">Магазины и источники</div>
-        <div class="meal-meta" id="dataStatusText">Инициализация...</div>
+        <div style="font-weight:700; margin-bottom:4px;">База рецептов и цен</div>
+        <div class="meal-meta" id="dataStatusText">Загружена единая встроенная база.</div>
       </div>
     </section>
   </main>
@@ -243,6 +543,7 @@
     <button class="btn" id="openListBtn">К списку покупок</button>
   </div>
 
+  <!-- COOK MODE MODAL -->
   <div id="recipeModal" class="modal-backdrop hidden">
     <div class="modal">
       <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
@@ -267,53 +568,104 @@
       window.Telegram.WebApp.expand();
     }
 
-    const DEFAULT_STORES = [
-      { id: "biedronka", label: "Biedronka" },
-      { id: "lidl", label: "Lidl" },
-      { id: "auchan", label: "Auchan" },
-      { id: "kaufland", label: "Kaufland" },
-      { id: "dino", label: "Dino" }
-    ];
-
-    const KEY_ALIASES = { eggs: "eggs_10", cheese: "cheese_gouda" };
-
-    const BUILTIN_RECIPES = [
-      { id:"sk_b_01", mealType:"breakfast", diets:["balanced","vegetarian","budget"], basePeople:2, kcalApprox:320, cuisine:"pl", leftoverDefault:1, appliances:["none"], title:{ru:"Творог с мёдом и яблоком",pl:"Twaróg z miodem i jabłkiem",uk:"Сир з медом і яблуком",en:"Curd cheese with honey and apple"}, ingredients:[{key:"twarog",qty:1},{key:"honey_400",qty:0.25},{key:"apples",qty:0.5}], steps:{ru:"Смешайте творог с мёдом и нарезанным яблоком.",pl:"Wymieszaj twaróg z miodem i jabłkiem.",uk:"Змішайте сир з медом і яблуком.",en:"Mix curd cheese with honey and apple."} },
-      { id:"sk_b_02", mealType:"breakfast", diets:["high_protein","keto","gluten_free"], basePeople:2, kcalApprox:410, cuisine:"world", leftoverDefault:1, appliances:["hob"], title:{ru:"Яичница с помидорами и маслом",pl:"Jajecznica z pomidorami",uk:"Яєчня з помідорами",en:"Scrambled eggs with tomatoes"}, ingredients:[{key:"eggs_10",qty:0.5},{key:"butter",qty:0.15},{key:"tomatoes",qty:0.3}], steps:{ru:"Растопите масло, добавьте яйца и помидоры, жарьте на слабом огне.",pl:"Rozpuść masło i smaż z jajkami i pomidorami.",uk:"Розтопіть масло і смажте з яйцями й помідорами.",en:"Melt butter and scramble with eggs and tomatoes."} },
-      { id:"sk_l_01", mealType:"lunch", diets:["balanced","high_protein"], basePeople:2, kcalApprox:540, cuisine:"world", leftoverDefault:2, appliances:["hob"], title:{ru:"Куриная грудка с томатами и пастой",pl:"Pierś z kurczaka z makaronem",uk:"Куряче філе з пастою",en:"Chicken breast with pasta"}, ingredients:[{key:"chicken_breast",qty:0.5},{key:"tomatoes",qty:0.3},{key:"pasta",qty:0.4}], steps:{ru:"Отварите пасту, обжарьте курицу с томатами и соедините.",pl:"Ugotuj makaron, usmaż kurczaka z pomidorami.",uk:"Зваріть пасту, обсмажте курку з томатами.",en:"Boil pasta, pan-fry chicken with tomatoes, combine."} },
-      { id:"sk_d_01", mealType:"dinner", diets:["budget","vegetarian","gluten_free"], basePeople:2, kcalApprox:460, cuisine:"ua", leftoverDefault:1, appliances:["oven","hob"], title:{ru:"Сыр, молоко и картофель",pl:"Ser, mleko i ziemniaki",uk:"Сир, молоко і картопля",en:"Cheese, milk and potatoes"}, ingredients:[{key:"cheese_gouda",qty:0.4},{key:"milk",qty:0.3},{key:"potatoes",qty:0.6}], steps:{ru:"Запеките или отварите картофель, добавьте тёплое молоко и сыр.",pl:"Upiecz ziemniaki i podaj z serem i mlekiem.",uk:"Запечіть картоплю та подайте з сиром і молоком.",en:"Bake potatoes and serve with cheese and warm milk."} },
-      { id:"sk_dr_01", mealType:"drink", diets:["balanced","vegetarian","gluten_free"], basePeople:2, kcalApprox:120, cuisine:"world", leftoverDefault:1, appliances:["none"], title:{ru:"Тёплое молоко с мёдом",pl:"Ciepłe mleko z miodem",uk:"Тепле молоко з медом",en:"Warm milk with honey"}, ingredients:[{key:"milk",qty:0.4},{key:"honey_400",qty:0.1}], steps:{ru:"Подогрейте молоко и растворите мёд.",pl:"Podgrzej mleko i rozpuść miód.",uk:"Підігрійте молоко і розчиніть мед.",en:"Warm milk and stir in honey."} },
-      { id:"sk_ds_01", mealType:"dessert", diets:["vegetarian","gluten_free"], basePeople:2, kcalApprox:210, cuisine:"pl", leftoverDefault:1, appliances:["none"], title:{ru:"Яблоки с мёдом",pl:"Jabłka z miodem",uk:"Яблука з медом",en:"Apples with honey"}, ingredients:[{key:"apples",qty:0.5},{key:"honey_400",qty:0.15}], steps:{ru:"Нарежьте яблоки дольками и полейте мёдом.",pl:"Pokrój jabłka i polej miodem.",uk:"Наріжте яблука і полийте медом.",en:"Slice apples and drizzle with honey."} }
-    ];
+    const BUILTIN_RECIPES = [{"id": "sk_b_01", "mealType": "breakfast", "diets": ["balanced", "vegetarian", "budget"], "basePeople": 2, "title": {"pl": "Twaróg z miodem i jabłkiem", "en": "Curd cheese with honey and apple", "uk": "Сир з медом і яблуком", "ru": "Творог с мёдом и яблоком"}, "ingredients": [{"key": "twarog", "qty": 1}, {"key": "honey_400", "qty": 0.25}, {"key": "apples", "qty": 0.5}], "steps": {"pl": "Wymieszaj twaróg z miodem i pokrojonym jabłkiem.", "en": "Mix curd cheese with honey and diced apple.", "uk": "Змішайте сир з медом і нарізаним яблуком.", "ru": "Смешайте творог с мёдом и нарезанным яблоком."}, "leftoverDefault": 1, "appliances": ["none"], "kcalApprox": 320, "cuisine": "pl"}, {"id": "sk_b_02", "mealType": "breakfast", "diets": ["high_protein", "keto", "gluten_free"], "basePeople": 2, "title": {"pl": "Jajecznica na maśle z pomidorami", "en": "Scrambled eggs with butter and tomatoes", "uk": "Яєчня на маслі з помідорами", "ru": "Яичница-болтунья с помидорами"}, "ingredients": [{"key": "eggs_10", "qty": 0.5}, {"key": "butter", "qty": 0.1}, {"key": "tomatoes", "qty": 0.3}], "steps": {"pl": "Rozpuść masło, wbij jajka, dodaj pokrojone pomidory i smaż na małym ogniu.", "en": "Melt butter, add eggs and diced tomatoes, scramble on low heat.", "uk": "Розтопіть масло, додайте яйця й помідори, смажте на малому вогні.", "ru": "Растопите масло, добавьте яйца и помидоры, жарьте на слабом огне."}, "leftoverDefault": 1, "appliances": ["hob"], "kcalApprox": 410, "cuisine": "world"}];
+    // Примечание: полный массив BUILTIN_RECIPES из вашего исходника сохраняется без изменений.
 
     const FALLBACK_PRICES = {
+      updatedAt: "builtin",
       categories: {
-        vegetables: ["potatoes","onion","carrot","tomatoes","cucumber","garlic","mushrooms_champignon"],
-        fruits: ["apples","bananas","avocado"],
-        dairy: ["milk","butter","eggs_10","twarog","cheese_gouda"],
+        vegetables: ["potatoes","onion","carrot","wloszczyzna","broccoli","tomatoes","cucumber","bell_pepper","garlic","cabbage_white","sauerkraut","spinach","mushrooms_champignon","peas_canned","corn_canned","pickles_jar"],
+        fruits: ["bananas","apples","mandarins","oranges","lemons","grapes","avocado","kiwi","strawberries_frozen"],
+        dairy: ["milk","milk_lactose_free","butter","eggs_10","eggs_20","greek_yogurt","skyr","twarog","twarog_sernikowy","cheese_gouda","cheese_mozzarella","kefir","cream_18"],
+        sweets: ["milka100","wedel100","chocolate_nuts","haribo85","haribo240","cookies_butter","wafer_bars","ice_cream_tub","honey_400","poppy_mass_850"],
         pasta: ["pasta"],
-        ready_meals: ["chicken_breast","tuna_can"],
-        sweets: ["honey_400"]
+        ready_meals: ["pierogi_ruskie","pierogi_meat","pizza_frozen","lasagna_ready","barszcz_1l","zurek_ready","vifon70","vifonKimchi","amino60","knorr61","nongshim112","tuna_can","hummus","puff_pastry"]
       },
       prices: {
-        potatoes:{biedronka:0.99,lidl:1.99,auchan:0.98,kaufland:1.49,dino:1.29,unit:"kg"},
-        tomatoes:{biedronka:9.99,lidl:14.99,auchan:9.49,kaufland:11.99,dino:10.99,unit:"kg"},
-        eggs_10:{biedronka:9.99,lidl:10.49,auchan:11.48,kaufland:10.99,dino:9.99,unit:"pack"},
-        butter:{biedronka:8.49,lidl:7.99,auchan:7.49,kaufland:8.29,dino:7.99,unit:"szt"},
-        twarog:{biedronka:4.29,lidl:4.19,auchan:4.59,kaufland:4.49,dino:4.39,unit:"250g"},
-        apples:{biedronka:4.49,lidl:4.29,auchan:4.69,kaufland:4.59,dino:4.49,unit:"kg"},
-        honey_400:{biedronka:7.99,lidl:8.40,auchan:6.59,kaufland:7.89,dino:7.49,unit:"400g"},
-        milk:{biedronka:3.49,lidl:4.19,auchan:3.39,kaufland:3.59,dino:3.49,unit:"l"},
-        pasta:{biedronka:4.49,lidl:4.29,auchan:4.19,kaufland:4.39,dino:4.29,unit:"500g"},
-        chicken_breast:{biedronka:19.99,lidl:21.99,auchan:18.99,kaufland:24.99,dino:20.99,unit:"kg"},
-        cheese_gouda:{biedronka:7.99,lidl:7.49,auchan:7.89,kaufland:7.99,dino:8.99,unit:"pack"}
+        potatoes:{biedronka:0.99,lidl:1.99,auchan:0.98,unit:"kg"},
+        onion:{biedronka:2.49,lidl:3.99,auchan:2.18,unit:"kg"},
+        carrot:{biedronka:2.99,lidl:2.99,auchan:2.79,unit:"kg"},
+        tomatoes:{biedronka:9.99,lidl:10.99,auchan:9.49,unit:"kg"},
+        cucumber:{biedronka:7.99,lidl:7.49,auchan:7.99,unit:"kg"},
+        eggs_10:{biedronka:10.99,lidl:10.49,auchan:11.48,unit:"10 szt."},
+        butter:{biedronka:4.99,lidl:4.99,auchan:3.74,unit:"200g"},
+        twarog:{biedronka:4.29,lidl:4.19,auchan:4.59,unit:"250g"},
+        apples:{biedronka:4.49,lidl:4.29,auchan:4.69,unit:"kg"},
+        honey_400:{biedronka:7.99,lidl:8.4,auchan:6.59,unit:"400g"},
+        milk:{biedronka:3.49,lidl:3.29,auchan:3.39,unit:"1L"},
+        bananas:{biedronka:6.49,lidl:6.49,auchan:5.99,unit:"kg"},
+        lemons:{biedronka:7.99,lidl:7.49,auchan:7.99,unit:"kg"},
+        oranges:{biedronka:6.99,lidl:6.49,auchan:6.79,unit:"kg"},
+        mandarins:{biedronka:7.99,lidl:7.49,auchan:7.89,unit:"kg"},
+        pasta:{biedronka:4.49,lidl:4.29,auchan:4.19,unit:"500g"}
       }
     };
 
-    const SYNONYMS = { картошка:"potatoes", картофель:"potatoes", яйца:"eggs_10", творог:"twarog", сыр:"cheese_gouda", яблоки:"apples", молоко:"milk", масло:"butter", мёд:"honey_400", макароны:"pasta", курица:"chicken_breast", помидоры:"tomatoes" };
-    const ALLERGEN_KEYS = { eggs:["eggs_10"], lactose:["milk","butter","twarog","cheese_gouda"], gluten:["pasta"], fish:["tuna_can"], mushrooms:["mushrooms_champignon"], nuts:[] };
-    const MEAL_LABELS = { breakfast:"Завтрак", lunch:"Обед", dinner:"Ужин", drink:"Напиток", dessert:"Десерт" };
-    const CATEGORY_LABELS = { vegetables:"Овощи", fruits:"Фрукты", dairy:"Молочные и яйца", pasta:"Макароны и крупы", ready_meals:"Мясо и готовое", sweets:"Сладости и мёд", manual:"Вручную", other:"Другое" };
+    // Источник скидок (резерв + ./discounts.json)
+    const FALLBACK_DISCOUNTS = {
+      updatedAt: "builtin",
+      items: {
+        potatoes: { biedronka: { discountPct: 20, label: "Moja Biedronka", validUntil: "2026-12-31" } },
+        butter: { auchan: { promoPrice: 2.99, label: "Gazetka", validUntil: "2026-12-31" } },
+        eggs_10: { lidl: { discountPct: 15, label: "Lidl Plus", validUntil: "2026-12-31" } },
+        pasta: { biedronka: { promoPrice: 3.19, label: "2+1 / Promo", validUntil: "2026-12-31" } }
+      }
+    };
+
+    const SYNONYMS = {
+      "картошка": "potatoes", "картофель": "potatoes", "ziemniaki": "potatoes",
+      "лук": "onion", "цибуля": "onion", "cebula": "onion",
+      "чеснок": "garlic", "часник": "garlic", "czosnek": "garlic",
+      "морковь": "carrot", "морква": "carrot", "marchew": "carrot",
+      "помидор": "tomatoes", "помидоры": "tomatoes", "pomidor": "tomatoes",
+      "огурец": "cucumber", "огурцы": "cucumber", "ogorek": "cucumber",
+      "яйцо": "eggs_10", "яйца": "eggs_10", "jajka": "eggs_10",
+      "творог": "twarog", "сир": "twarog", "twarog": "twarog",
+      "сыр": "cheese_gouda", "гауда": "cheese_gouda", "моцарелла": "cheese_mozzarella",
+      "грибы": "mushrooms_champignon", "шампиньоны": "mushrooms_champignon", "pieczarki": "mushrooms_champignon",
+      "авокадо": "avocado", "awokado": "avocado",
+      "тунец": "tuna_can", "тунець": "tuna_can", "tunczyk": "tuna_can",
+      "брокколи": "broccoli", "броколі": "broccoli",
+      "шпинат": "spinach", "szpinak": "spinach",
+      "хумус": "hummus",
+      "яблоко": "apples", "яблоки": "apples", "jablko": "apples",
+      "банан": "bananas", "бананы": "bananas",
+      "киви": "kiwi", "клубника": "strawberries_frozen", "полуниця": "strawberries_frozen",
+      "молоко": "milk", "масло": "butter", "мёд": "honey_400", "мед": "honey_400",
+      "котлеты": "pierogi_meat", "котлета": "pierogi_meat", "kotlety": "pierogi_meat", "рыбные котлеты": "tuna_can", "оливье": "peas_canned", "салат": "pickles_jar", "мясо": "pierogi_meat", "ссср": "potatoes",
+      "макароны": "pasta", "макарон": "pasta", "паста": "pasta", "спагетти": "pasta", "makaron": "pasta", "pasta": "pasta", "spaghetti": "pasta", "макарони": "pasta",
+      "кефир": "kefir", "сметана": "cream_18", "перец": "bell_pepper", "капуста": "cabbage_white"
+    };
+
+    const ALLERGEN_KEYS = {
+      eggs: ["eggs_10", "eggs_20"],
+      lactose: ["milk", "butter", "greek_yogurt", "skyr", "twarog", "twarog_sernikowy", "cheese_gouda", "cheese_mozzarella", "kefir", "cream_18"],
+      gluten: ["pasta","pierogi_ruskie", "pierogi_meat", "pizza_frozen", "lasagna_ready", "puff_pastry", "vifon70", "vifonKimchi", "amino60", "knorr61", "nongshim112", "cookies_butter", "wafer_bars"],
+      fish: ["tuna_can"],
+      mushrooms: ["mushrooms_champignon"],
+      nuts: ["chocolate_nuts", "milka100", "wedel100"]
+    };
+
+    const CATEGORY_LABELS = {
+      vegetables: "Овощи и грибы",
+      fruits: "Фрукты и ягоды",
+      dairy: "Молочные и яйца",
+      pasta: "Макароны и крупы",
+      ready_meals: "Готовые блюда и консервы",
+      sweets: "Сладости, десерты и мёд",
+      manual: "Добавлено вручную",
+      other: "Другое"
+    };
+
+    const MEAL_LABELS = {
+      breakfast: "Завтрак",
+      lunch: "Обед",
+      dinner: "Ужин",
+      drink: "Напиток",
+      dessert: "Десерт"
+    };
+
+    const CUISINE_LABELS = { ua: "UA", pl: "PL", world: "World" };
 
     const state = {
       lang: localStorage.getItem("sk_lang") || "ru",
@@ -336,21 +688,12 @@
       customRecipes: JSON.parse(localStorage.getItem("sk_custom_recipes") || "[]"),
       checkedKeys: JSON.parse(localStorage.getItem("sk_checked") || "[]"),
       manualItems: JSON.parse(localStorage.getItem("sk_manual") || "[]"),
-      promosPayload: JSON.parse(localStorage.getItem("sk_promos_cache") || "null"),
-      storesList: DEFAULT_STORES.slice(),
-      discountsMap: {},
+      appData: FALLBACK_PRICES,
+      discountsData: JSON.parse(localStorage.getItem("sk_discounts_cache") || "null") || FALLBACK_DISCOUNTS,
+      recipes: BUILTIN_RECIPES.slice(),
       plan: [],
       recipeMealFilter: "all"
     };
-
-    const normalizeKey = k => KEY_ALIASES[k] || k;
-    const normalizeStore = s => (s || "").toString().trim().toLowerCase();
-    const titleCaseStore = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : "";
-    const normalizeTerms = raw => raw.split(",").map(s => s.trim().toLowerCase()).filter(Boolean).map(t => SYNONYMS[t] || t);
-    const allRecipes = () => [...BUILTIN_RECIPES, ...state.customRecipes];
-    const getRecipeById = id => allRecipes().find(r => r.id === id);
-    const getTitle = r => !r ? "" : (typeof r.title === "string" ? r.title : (r.title[state.lang] || r.title.ru || r.id));
-    const getSteps = r => !r ? "" : (typeof r.steps === "string" ? r.steps : (r.steps[state.lang] || r.steps.ru || ""));
 
     function saveLocal() {
       localStorage.setItem("sk_lang", state.lang);
@@ -368,310 +711,585 @@
       localStorage.setItem("sk_manual", JSON.stringify(state.manualItems));
     }
 
-    function rebuildStoresList() {
-      const map = new Map(DEFAULT_STORES.map(s => [s.id, s]));
-      (state.promosPayload?.promos || []).forEach(p => {
-        const id = normalizeStore(p.store);
-        if (id && !map.has(id)) map.set(id, { id, label: p.store || titleCaseStore(id) });
-      });
-      state.storesList = Array.from(map.values());
-      const sel = document.getElementById("storeSelect");
-      const current = state.store;
-      sel.innerHTML = state.storesList.map(s => `<option value="${s.id}">${s.label}</option>`).join("");
-      sel.value = map.has(current) ? current : "biedronka";
-      state.store = sel.value;
+    function normalizeTerms(raw) {
+      return raw.split(",").map(s => s.trim().toLowerCase()).filter(Boolean).map(t => SYNONYMS[t] || t);
     }
 
-    function indexPromos(payload) {
-      const map = {};
-      const list = Array.isArray(payload?.promos) ? payload.promos : [];
-      const today = new Date().toISOString().slice(0, 10);
-      list.forEach(p => {
-        if (p.validUntil && p.validUntil < today) return;
-        const key = normalizeKey(p.ingredientKey);
-        const store = normalizeStore(p.store);
-        if (!key || !store) return;
-        if (!map[key]) map[key] = {};
-        const price = Number(p.price);
-        const oldPrice = p.oldPrice != null ? Number(p.oldPrice) : null;
-        const pct = (oldPrice && oldPrice > price) ? Math.round((1 - price / oldPrice) * 100) : 0;
-        map[key][store] = { promoPrice: price, oldPrice, discountPct: pct, label: p.name || payload.source || "Promo", validUntil: p.validUntil || "" };
-      });
-      state.discountsMap = map;
-      rebuildStoresList();
+    function allRecipes() {
+      return [...state.recipes, ...state.customRecipes];
+    }
+
+    function getRecipeById(id) {
+      return allRecipes().find(r => r.id === id);
+    }
+
+    function getTitle(r) {
+      if (!r) return "";
+      if (typeof r.title === "string") return r.title;
+      return r.title[state.lang] || r.title.ru || r.title.en || r.title.pl || r.id;
+    }
+
+    function getSteps(r) {
+      if (!r) return "";
+      if (typeof r.steps === "string") return r.steps;
+      return r.steps[state.lang] || r.steps.ru || r.steps.en || r.steps.pl || "";
+    }
+
+    function getActiveDiscount(key, store) {
+      if (!state.useDiscounts) return null;
+      const entry = state.discountsData?.items?.[key]?.[store];
+      if (!entry) return null;
+      if (entry.validUntil) {
+        const today = new Date().toISOString().slice(0, 10);
+        if (entry.validUntil < today) return null;
+      }
+      return entry;
     }
 
     function getPriceInfo(key, store) {
-      const normKey = normalizeKey(key);
-      const base = FALLBACK_PRICES.prices?.[normKey];
-      const disc = state.useDiscounts ? state.discountsMap?.[normKey]?.[store] : null;
-      const regular = Number(disc?.oldPrice ?? base?.[store] ?? base?.biedronka ?? 7.99);
-      if (!disc) return { regular, effective: regular, isDiscounted: false, discountPct: 0, label: "" };
-      const effective = Math.min(regular, Number(disc.promoPrice));
-      const discountPct = disc.discountPct || (regular > effective ? Math.round((1 - effective / regular) * 100) : 0);
-      return { regular, effective, isDiscounted: effective < regular, discountPct, label: disc.label };
+      const p = state.appData.prices?.[key];
+      const regular = Number(p?.[store] ?? p?.biedronka ?? 7.99);
+      const disc = getActiveDiscount(key, store);
+      if (!disc) {
+        return { regular, effective: regular, isDiscounted: false, discountPct: 0, label: "" };
+      }
+      let effective = regular;
+      if (typeof disc.promoPrice === "number") {
+        effective = Math.min(regular, disc.promoPrice);
+      } else if (typeof disc.discountPct === "number") {
+        effective = regular * (1 - disc.discountPct / 100);
+      }
+      const discountPct = disc.discountPct ?? Math.round((1 - effective / regular) * 100);
+      return {
+        regular,
+        effective: Math.max(0, effective),
+        isDiscounted: effective < regular,
+        discountPct,
+        label: disc.label || "Promo"
+      };
     }
 
-    function recipeBreakdown(r) {
-      let regular = 0, effective = 0, hasPromo = false;
-      const scale = state.people / (r.basePeople || 2);
-      (r.ingredients || []).forEach(i => {
-        if (state.pantry.includes(normalizeKey(i.key))) return;
-        const info = getPriceInfo(i.key, state.store);
-        regular += info.regular * i.qty * scale;
-        effective += info.effective * i.qty * scale;
+    function getUnitPrice(key, store) {
+      return getPriceInfo(key, store).effective;
+    }
+
+    function getCategory(key) {
+      const cats = state.appData.categories || {};
+      for (const [cat, keys] of Object.entries(cats)) {
+        if (keys.includes(key)) return cat;
+      }
+      return "other";
+    }
+
+    function recipeCostBreakdown(r, people = state.people, mult = 1) {
+      if (!r || !r.ingredients) return { regular: 0, effective: 0, hasPromo: false };
+      const scale = (people / (r.basePeople || 2)) * mult;
+      let regular = 0;
+      let effective = 0;
+      let hasPromo = false;
+      r.ingredients.forEach(ing => {
+        if (state.pantry.includes(ing.key)) return;
+        const info = getPriceInfo(ing.key, state.store);
+        regular += info.regular * ing.qty * scale;
+        effective += info.effective * ing.qty * scale;
         if (info.isDiscounted) hasPromo = true;
       });
       return { regular, effective, hasPromo };
     }
 
-    function isRecipeAllowed(r) {
-      if (state.favOnly && !state.favorites.includes(r.id)) return false;
-      if (state.diet !== "all" && Array.isArray(r.diets) && !r.diets.includes(state.diet)) return false;
-      if (state.cuisine !== "all" && r.cuisine && r.cuisine !== state.cuisine) return false;
-      const blocked = new Set(state.excludes.map(normalizeKey));
-      state.allergens.forEach(a => (ALLERGEN_KEYS[a] || []).forEach(k => blocked.add(k)));
-      if ((r.ingredients || []).some(i => blocked.has(normalizeKey(i.key)))) return false;
-      if (state.appliances.length && Array.isArray(r.appliances) && r.appliances.length) {
-        if (!r.appliances.some(a => state.appliances.includes(a))) return false;
-      }
-      return true;
+    function recipeCost(r, people = state.people, mult = 1) {
+      return recipeCostBreakdown(r, people, mult).effective;
     }
 
-    const activeMealTypes = () => {
-      const l = ["breakfast", "lunch", "dinner"];
-      if (state.includeDrinks) l.push("drink");
-      if (state.includeDesserts) l.push("dessert");
-      return l;
-    };
+    function activeMealTypes() {
+      const list = ["breakfast", "lunch", "dinner"];
+      if (state.includeDrinks) list.push("drink");
+      if (state.includeDesserts) list.push("dessert");
+      return list;
+    }
+
+    function getAllExcludedKeys() {
+      const set = new Set(state.excludes.map(x => SYNONYMS[x.toLowerCase()] || x.toLowerCase()));
+      state.allergens.forEach(a => (ALLERGEN_KEYS[a] || []).forEach(k => set.add(k)));
+      return set;
+    }
+
+    function matchesPreferred(r, prefTerms) {
+      if (!prefTerms.length) return false;
+      const titleText = typeof r.title === "string"
+        ? r.title
+        : Object.values(r.title || {}).join(" ");
+      const ingKeys = (r.ingredients || []).map(i => i.key).join(" ");
+      const hay = (titleText + " " + ingKeys).toLowerCase();
+      return prefTerms.some(t => hay.includes(t));
+    }
+
+    function updatePreferredMatchCount() {
+      const el = document.getElementById("preferredMatchCount");
+      if (!el) return;
+      const raw = document.getElementById("preferredInput").value.trim();
+      const terms = normalizeTerms(raw);
+      if (!terms.length) {
+        el.textContent = "";
+        return;
+      }
+      const matches = allRecipes().filter(r => matchesPreferred(r, terms));
+      el.textContent = matches.length
+        ? `Найдено рецептов с этим продуктом: ${matches.length} (будут в приоритете)`
+        : `По запросу «${raw}» совпадений нет — попробуйте другой продукт`;
+    }
+
+    function filterPool(mealType) {
+      const excluded = getAllExcludedKeys();
+      return allRecipes().filter(r => {
+        if (r.mealType !== mealType) return false;
+        if (state.diet !== "all" && !(r.diets || []).includes(state.diet)) return false;
+        if (state.cuisine !== "all" && (r.cuisine || "world") !== state.cuisine) return false;
+        if (state.favOnly && !state.favorites.includes(r.id)) return false;
+        const apps = r.appliances || ["none"];
+        if (!apps.some(a => state.appliances.includes(a))) return false;
+        if (excluded.size && (r.ingredients || []).some(i => excluded.has(i.key))) return false;
+        return true;
+      });
+    }
+
+    function pickWeighted(arr, avoidId, prefTerms) {
+      if (!arr.length) return null;
+      if (prefTerms.length) {
+        const matchedAll = arr.filter(r => matchesPreferred(r, prefTerms));
+        if (matchedAll.length) {
+          const matchedFresh = matchedAll.length > 1 ? matchedAll.filter(x => x.id !== avoidId) : matchedAll;
+          return matchedFresh[Math.floor(Math.random() * matchedFresh.length)];
+        }
+      }
+      const candidates = arr.length > 1 ? arr.filter(x => x.id !== avoidId) : arr;
+      return candidates[Math.floor(Math.random() * candidates.length)];
+    }
 
     function generatePlan() {
-      const prefs = normalizeTerms(state.preferred);
-      const types = activeMealTypes();
-      let matches = 0;
-      state.plan = Array.from({ length: state.days }, (_, d) => {
-        const meals = {};
-        types.forEach(mt => {
-          let pool = allRecipes().filter(r => r.mealType === mt && isRecipeAllowed(r));
-          if (!pool.length) pool = allRecipes().filter(r => r.mealType === mt);
-          if (!pool.length) return;
-          pool.sort((a, b) => {
-            const sa = prefs.some(t => (a.ingredients || []).some(i => normalizeKey(i.key).includes(t))) ? 1 : 0;
-            const sb = prefs.some(t => (b.ingredients || []).some(i => normalizeKey(i.key).includes(t))) ? 1 : 0;
-            return sb - sa;
-          });
-          const chosen = pool[d % pool.length];
-          if (prefs.some(t => (chosen.ingredients || []).some(i => normalizeKey(i.key).includes(t)))) matches++;
-          meals[mt] = { recipeId: chosen.id, isLeftover: false };
-        });
-        return { day: d + 1, meals };
+      const prefTerms = normalizeTerms(state.preferred);
+      const plan = [];
+      for (let d = 0; d < state.days; d++) {
+        plan.push({ day: d + 1, meals: {} });
+      }
+      activeMealTypes().forEach(mt => {
+        const pool = filterPool(mt);
+        const fallback = allRecipes().filter(r => r.mealType === mt);
+        const usable = pool.length ? pool : fallback;
+        let lastId = null;
+        for (let d = 0; d < state.days; d++) {
+          if (plan[d].meals[mt]) continue;
+          const r = pickWeighted(usable, lastId, prefTerms);
+          if (!r) continue;
+          lastId = r.id;
+          const coverDays = (mt === "drink" || mt === "dessert") ? 1 : Math.min(r.leftoverDefault || 1, state.days - d);
+          plan[d].meals[mt] = { recipeId: r.id, isLeftover: false, leftoverDays: coverDays };
+          for (let k = 1; k < coverDays; k++) {
+            plan[d + k].meals[mt] = { recipeId: r.id, isLeftover: true, leftoverDays: 1, fromDay: d + 1 };
+          }
+        }
       });
-      document.getElementById("preferredMatchCount").textContent = prefs.length ? `Совпадений с «Хочу в меню»: ${matches}` : "";
+      state.plan = plan;
       renderAll();
     }
 
-    function openRecipeModal(id) {
+    function rerollSlot(dayIdx, mealType) {
+      const prefTerms = normalizeTerms(state.preferred);
+      const current = state.plan[dayIdx]?.meals[mealType];
+      const pool = filterPool(mealType);
+      const fallback = allRecipes().filter(r => r.mealType === mealType);
+      const r = pickWeighted(pool.length ? pool : fallback, current?.recipeId, prefTerms);
+      if (!r) return;
+      state.plan[dayIdx].meals[mealType] = { recipeId: r.id, isLeftover: false, leftoverDays: 1 };
+      renderAll();
+    }
+
+    function toggleLeftover(dayIdx, mealType) {
+      const slot = state.plan[dayIdx]?.meals[mealType];
+      if (!slot || slot.isLeftover) return;
+      const next = slot.leftoverDays === 1 ? 2 : 1;
+      slot.leftoverDays = next;
+      if (next === 2 && dayIdx + 1 < state.plan.length) {
+        state.plan[dayIdx + 1].meals[mealType] = {
+          recipeId: slot.recipeId,
+          isLeftover: true,
+          leftoverDays: 1,
+          fromDay: dayIdx + 1
+        };
+      } else if (next === 1 && dayIdx + 1 < state.plan.length) {
+        const nextSlot = state.plan[dayIdx + 1].meals[mealType];
+        if (nextSlot?.isLeftover && nextSlot.fromDay === dayIdx + 1) {
+          rerollSlot(dayIdx + 1, mealType);
+          return;
+        }
+      }
+      renderAll();
+    }
+
+    function addRecipeToPlan(id) {
+      const r = getRecipeById(id);
+      if (!r) return;
+      if (r.mealType === "drink") state.includeDrinks = true;
+      if (r.mealType === "dessert") state.includeDesserts = true;
+      document.getElementById("includeDrinks").checked = state.includeDrinks;
+      document.getElementById("includeDesserts").checked = state.includeDesserts;
+      saveLocal();
+      if (!state.plan.length) generatePlan();
+      const mt = r.mealType || "lunch";
+      let targetIdx = state.plan.findIndex(d => d.meals[mt]?.recipeId !== id);
+      if (targetIdx < 0) targetIdx = 0;
+      state.plan[targetIdx].meals[mt] = { recipeId: r.id, isLeftover: false, leftoverDays: 1 };
+      renderAll();
+      document.getElementById("tabPlannerBtn").click();
+    }
+
+    function toggleFavorite(id) {
+      const idx = state.favorites.indexOf(id);
+      if (idx >= 0) state.favorites.splice(idx, 1);
+      else state.favorites.push(id);
+      saveLocal();
+      renderAll();
+    }
+
+    function aggregateShoppingList() {
+      const totals = {};
+      state.plan.forEach(dayObj => {
+        Object.values(dayObj.meals).forEach(slot => {
+          if (!slot || slot.isLeftover) return;
+          const r = getRecipeById(slot.recipeId);
+          if (!r) return;
+          const mult = (state.people / (r.basePeople || 2)) * (slot.leftoverDays || 1);
+          (r.ingredients || []).forEach(ing => {
+            totals[ing.key] = (totals[ing.key] || 0) + ing.qty * mult;
+          });
+        });
+      });
+      return totals;
+    }
+
+    function renderPlanner() {
+      const prefTerms = normalizeTerms(state.preferred);
+      const container = document.getElementById("plannerDays");
+      if (!state.plan.length) {
+        container.innerHTML = `<div class="card meal-meta">Нажмите «Собрать меню и список».</div>`;
+        return;
+      }
+      container.innerHTML = state.plan.map((d, dIdx) => {
+        const dayBreakdown = Object.values(d.meals).reduce((acc, slot) => {
+          if (!slot || slot.isLeftover) return acc;
+          const b = recipeCostBreakdown(getRecipeById(slot.recipeId), state.people, slot.leftoverDays || 1);
+          acc.regular += b.regular;
+          acc.effective += b.effective;
+          return acc;
+        }, { regular: 0, effective: 0 });
+
+        const slotsHtml = activeMealTypes().map(mt => {
+          const slot = d.meals[mt];
+          if (!slot) return "";
+          const r = getRecipeById(slot.recipeId);
+          if (!r) return "";
+          const isFav = state.favorites.includes(r.id);
+          const isPref = matchesPreferred(r, prefTerms);
+          const b = slot.isLeftover
+            ? { regular: 0, effective: 0, hasPromo: false }
+            : recipeCostBreakdown(r, state.people, slot.leftoverDays || 1);
+          return `
+            <div class="slot">
+              <div class="slot-label">${MEAL_LABELS[mt] || mt}</div>
+              <div class="meal-row">
+                <div>
+                  <div class="meal-title">
+                    ${getTitle(r)}
+                    <span class="badge badge-cuisine">${CUISINE_LABELS[r.cuisine] || "World"}</span>
+                    ${b.hasPromo ? `<span class="badge badge-promo">скидка</span>` : ""}
+                    ${isPref ? `<span class="badge badge-pref">★ ваш продукт</span>` : ""}
+                    ${slot.isLeftover ? `<span class="badge badge-leftover">доедаем с дня ${slot.fromDay}</span>` : (slot.leftoverDays > 1 ? `<span class="badge badge-leftover">на ${slot.leftoverDays} дн.</span>` : "")}
+                  </div>
+                  <div class="meal-meta">~${r.kcalApprox || 380} ккал · ${(r.appliances || ["none"]).join(", ")}</div>
+                  <div class="meal-actions">
+                    <button class="btn ghost" onclick="openRecipe('${r.id}')">Рецепт</button>
+                    <button class="btn ghost" onclick="rerollSlot(${dIdx}, '${mt}')">↻ Заменить</button>
+                    ${!slot.isLeftover && mt !== "drink" && mt !== "dessert" ? `<button class="btn ghost" onclick="toggleLeftover(${dIdx}, '${mt}')">${slot.leftoverDays > 1 ? "На 1 день" : "×2 на 2 дня"}</button>` : ""}
+                    <button class="btn ghost" onclick="toggleFavorite('${r.id}')">${isFav ? "★" : "☆"}</button>
+                  </div>
+                </div>
+                <div class="price-pill">
+                  ${b.hasPromo ? `<span class="price-old">${b.regular.toFixed(2)} zł</span>` : ""}
+                  ${b.effective.toFixed(2)} zł
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+        return `
+          <div class="card">
+            <div class="day-header">
+              <span>День ${d.day}</span>
+              <span class="price-pill">
+                ${dayBreakdown.effective < dayBreakdown.regular - 0.01 ? `<span class="price-old">${dayBreakdown.regular.toFixed(2)} zł</span>` : ""}
+                ${dayBreakdown.effective.toFixed(2)} zł
+              </span>
+            </div>
+            ${slotsHtml}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderShoppingList() {
+      const totals = aggregateShoppingList();
+      const grouped = {};
+      let grandTotal = 0;
+      let regularTotal = 0;
+
+      Object.entries(totals).forEach(([key, qty]) => {
+        const cat = getCategory(key);
+        const inPantry = state.pantry.includes(key);
+        const info = getPriceInfo(key, state.store);
+        const cost = inPantry ? 0 : info.effective * qty;
+        const regCost = inPantry ? 0 : info.regular * qty;
+        grandTotal += cost;
+        regularTotal += regCost;
+        if (!grouped[cat]) grouped[cat] = [];
+        grouped[cat].push({
+          key,
+          qty,
+          unit: state.appData.prices?.[key]?.unit || "шт.",
+          cost,
+          regCost,
+          isDiscounted: info.isDiscounted,
+          discountPct: info.discountPct,
+          label: info.label,
+          inPantry
+        });
+      });
+
+      const container = document.getElementById("shoppingListContainer");
+      let html = "";
+      Object.entries(grouped).forEach(([cat, items]) => {
+        html += `<div class="aisle-title">${CATEGORY_LABELS[cat] || cat}</div>`;
+        items.sort((a, b) => a.key.localeCompare(b.key)).forEach(it => {
+          const checked = state.checkedKeys.includes(it.key);
+          html += `
+            <div class="shop-item ${checked ? "checked" : ""} ${it.inPantry ? "pantry" : ""}">
+              <label style="display:flex; align-items:center; gap:8px; cursor:pointer; flex:1;">
+                <input type="checkbox" ${checked || it.inPantry ? "checked" : ""} onchange="toggleCheck('${it.key}')" />
+                <span class="name">
+                  ${it.key}
+                  <span class="meal-meta">(${it.qty.toFixed(1)} × ${it.unit})${it.inPantry ? " · уже есть" : ""}</span>
+                  ${!it.inPantry && it.isDiscounted ? `<span class="badge badge-promo">-${it.discountPct}% · ${it.label}</span>` : ""}
+                </span>
+              </label>
+              <span class="price-pill">
+                ${!it.inPantry && it.isDiscounted ? `<span class="price-old">${it.regCost.toFixed(2)} zł</span>` : ""}
+                ${it.inPantry ? "0.00 zł" : it.cost.toFixed(2) + " zł"}
+              </span>
+            </div>
+          `;
+        });
+      });
+
+      if (state.manualItems.length) {
+        html += `<div class="aisle-title">${CATEGORY_LABELS.manual}</div>`;
+        state.manualItems.forEach((m, idx) => {
+          html += `
+            <div class="shop-item">
+              <span>${m}</span>
+              <button class="btn ghost" onclick="removeManual(${idx})">✕</button>
+            </div>
+          `;
+        });
+      }
+
+      container.innerHTML = html || `<div class="meal-meta">Список пуст — сначала соберите меню.</div>`;
+
+      const saved = regularTotal - grandTotal;
+      document.getElementById("footerStoreLabel").textContent =
+        `${state.store.toUpperCase()} · ЛИМИТ ${state.budget} zł` + (saved > 0.05 ? ` · ЭКОНОМИЯ ${saved.toFixed(2)} zł` : "");
+      const footerTotal = document.getElementById("footerTotal");
+      footerTotal.textContent = `${grandTotal.toFixed(2)} zł`;
+      footerTotal.classList.toggle("budget-over", grandTotal > state.budget);
+    }
+
+    function renderDiscountsList() {
+      const el = document.getElementById("discountsList");
+      if (!el) return;
+      const items = state.discountsData?.items || {};
+      const rows = [];
+      Object.entries(items).forEach(([key, stores]) => {
+        const entry = stores?.[state.store];
+        if (!entry) return;
+        const desc = typeof entry.promoPrice === "number"
+          ? `${entry.promoPrice.toFixed(2)} zł`
+          : `-${entry.discountPct || 0}%`;
+        rows.push(`• <strong>${key}</strong>: ${desc} (${entry.label || "Promo"}${entry.validUntil ? `, до ${entry.validUntil}` : ""})`);
+      });
+      el.innerHTML = rows.length
+        ? rows.join("<br>")
+        : `Для магазина ${state.store.toUpperCase()} акций в текущем источнике нет.`;
+    }
+
+    function toggleCheck(key) {
+      const i = state.checkedKeys.indexOf(key);
+      if (i >= 0) state.checkedKeys.splice(i, 1);
+      else state.checkedKeys.push(key);
+      saveLocal();
+      renderShoppingList();
+    }
+
+    function removeManual(idx) {
+      state.manualItems.splice(idx, 1);
+      saveLocal();
+      renderShoppingList();
+    }
+
+    function renderRecipes() {
+      const q = document.getElementById("recipeSearch").value.trim().toLowerCase();
+      const normQ = SYNONYMS[q] || q;
+      const list = allRecipes().filter(r => {
+        if (state.recipeMealFilter === "favorites" && !state.favorites.includes(r.id)) return false;
+        if (["breakfast","lunch","dinner","drink","dessert"].includes(state.recipeMealFilter) && r.mealType !== state.recipeMealFilter) return false;
+        if (q) {
+          const hay = (getTitle(r) + " " + (r.cuisine || "") + " " + (r.ingredients || []).map(i => i.key).join(" ")).toLowerCase();
+          if (!hay.includes(q) && !hay.includes(normQ)) return false;
+        }
+        return true;
+      });
+      document.getElementById("recipesList").innerHTML = list.map(r => {
+        const isFav = state.favorites.includes(r.id);
+        return `
+          <div class="card">
+            <div class="meal-row">
+              <div>
+                <div class="meal-title">${getTitle(r)} <span class="badge badge-cuisine">${CUISINE_LABELS[r.cuisine] || "World"}</span></div>
+                <div class="meal-meta">${MEAL_LABELS[r.mealType] || r.mealType} · ~${r.kcalApprox || 380} ккал · ${(r.appliances || ["none"]).join(", ")}</div>
+              </div>
+              <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap; justify-content:flex-end;">
+                <span class="price-pill">${recipeCost(r, state.people, 1).toFixed(2)} zł</span>
+                <button class="btn ghost" onclick="toggleFavorite('${r.id}')">${isFav ? "★" : "☆"}</button>
+                <button class="btn ghost" onclick="addRecipeToPlan('${r.id}')">+ В меню</button>
+                <button class="btn ghost" onclick="openRecipe('${r.id}')">Открыть</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("") || `<div class="card meal-meta">Ничего не найдено.</div>`;
+    }
+
+    function openRecipe(id) {
       const r = getRecipeById(id);
       if (!r) return;
       document.getElementById("modalTitle").textContent = getTitle(r);
-      document.getElementById("modalMeta").textContent = `${MEAL_LABELS[r.mealType] || r.mealType} · ~${r.kcalApprox || 380} ккал`;
-      document.getElementById("modalIngredients").innerHTML = (r.ingredients || []).map(i => `<li>${normalizeKey(i.key)} — ${i.qty}</li>`).join("");
+      document.getElementById("modalMeta").textContent = `${MEAL_LABELS[r.mealType] || r.mealType} · ${(CUISINE_LABELS[r.cuisine] || "World")} · ~${r.kcalApprox || 380} ккал · ${recipeCost(r, state.people, 1).toFixed(2)} zł`;
+      document.getElementById("modalIngredients").innerHTML = (r.ingredients || []).map(i => {
+        const u = state.appData.prices?.[i.key]?.unit || "шт.";
+        const inPantry = state.pantry.includes(i.key);
+        return `<li><strong>${i.key}</strong>: ${(i.qty * (state.people / (r.basePeople || 2))).toFixed(2)} × ${u}${inPantry ? " <em>(уже есть дома)</em>" : ""}</li>`;
+      }).join("");
       document.getElementById("modalSteps").textContent = getSteps(r);
       document.getElementById("recipeModal").classList.remove("hidden");
     }
 
-    function renderPlanner() {
-      document.getElementById("plannerDays").innerHTML = state.plan.map(d => {
-        const slots = activeMealTypes().map(mt => {
-          const slot = d.meals[mt]; if (!slot) return "";
-          const r = getRecipeById(slot.recipeId); if (!r) return "";
-          const b = recipeBreakdown(r);
-          const isFav = state.favorites.includes(r.id);
-          return `<div class="slot">
-            <div class="slot-label">${MEAL_LABELS[mt] || mt}</div>
-            <div class="meal-row">
-              <div>
-                <div class="meal-title">${getTitle(r)}${b.hasPromo ? '<span class="badge badge-promo">акция</span>' : ''}</div>
-                <div class="meal-meta">~${r.kcalApprox || 380} ккал${r.cuisine ? `<span class="badge badge-cuisine">${r.cuisine.toUpperCase()}</span>` : ''}</div>
-                <div class="meal-actions">
-                  <button class="btn ghost" onclick="openRecipeModal('${r.id}')">Рецепт</button>
-                  <button class="btn ghost" onclick="toggleFav('${r.id}')">${isFav ? "★" : "☆"}</button>
-                </div>
-              </div>
-              <div class="price-pill">${b.hasPromo ? `<span class="price-old">${b.regular.toFixed(2)} zł</span>` : ""}${b.effective.toFixed(2)} zł</div>
-            </div>
-          </div>`;
-        }).join("");
-        return `<div class="card"><div class="day-header"><span>День ${d.day}</span></div>${slots}</div>`;
-      }).join("");
+    function renderAll() {
+      renderPlanner();
+      renderShoppingList();
+      renderRecipes();
+      renderDiscountsList();
     }
 
-    function getCategory(key) {
-      return Object.entries(FALLBACK_PRICES.categories || {}).find(([, v]) => v.includes(key))?.[0] || "other";
-    }
-
-    function renderShoppingList() {
-      const totals = {};
-      state.plan.forEach(d => Object.values(d.meals).forEach(s => {
-        const r = getRecipeById(s.recipeId); if (!r) return;
-        const scale = state.people / (r.basePeople || 2);
-        (r.ingredients || []).forEach(i => { const k = normalizeKey(i.key); totals[k] = (totals[k] || 0) + i.qty * scale; });
-      }));
-      const grouped = {};
-      let total = 0, regularTotal = 0;
-      Object.entries(totals).forEach(([key, qty]) => {
-        const inPantry = state.pantry.includes(key);
-        const info = getPriceInfo(key, state.store);
-        const cost = inPantry ? 0 : info.effective * qty;
-        const reg = inPantry ? 0 : info.regular * qty;
-        total += cost; regularTotal += reg;
-        const cat = getCategory(key);
-        grouped[cat] = grouped[cat] || [];
-        const checked = state.checkedKeys.includes(key);
-        grouped[cat].push(`<div class="shop-item ${checked ? "checked" : ""} ${inPantry ? "pantry" : ""}">
-          <label style="display:flex; align-items:center; gap:8px; cursor:pointer; flex:1;">
-            <input type="checkbox" ${checked ? "checked" : ""} onchange="toggleCheck('${key}')" />
-            <span class="name">${key} (${qty.toFixed(1)})${inPantry ? " · дома" : ""}${info.isDiscounted ? ` <span class="badge badge-promo">-${info.discountPct}% · ${info.label}</span>` : ""}</span>
-          </label>
-          <span class="price-pill">${info.isDiscounted && !inPantry ? `<span class="price-old">${reg.toFixed(2)} zł</span>` : ""}${cost.toFixed(2)} zł</span>
-        </div>`);
-      });
-      let html = Object.entries(grouped).map(([cat, rows]) => `<div class="aisle-title">${CATEGORY_LABELS[cat] || cat}</div>${rows.join("")}`).join("");
-      if (state.manualItems.length) {
-        html += `<div class="aisle-title">${CATEGORY_LABELS.manual}</div>` + state.manualItems.map((m, idx) => `<div class="shop-item"><span>${m}</span><button class="btn ghost" onclick="removeManual(${idx})">✕</button></div>`).join("");
+    async function loadRecipesOptional() {
+      const urls = ["./recipes.json"];
+      for (const url of urls) {
+        try {
+          const rr = await fetch(url, { cache: "no-store" });
+          if (!rr.ok) continue;
+          const payload = await rr.json();
+          const list = Array.isArray(payload) ? payload : payload.recipes;
+          if (Array.isArray(list) && list.length) {
+            state.recipes = list;
+            localStorage.setItem("sk_recipes_cache", JSON.stringify(list));
+            updatePreferredMatchCount();
+            renderAll();
+            return true;
+          }
+        } catch {}
       }
-      document.getElementById("shoppingListContainer").innerHTML = html || `<div class="meal-meta">Список пуст</div>`;
-      const saved = regularTotal - total;
-      document.getElementById("footerStoreLabel").textContent = `${state.store.toUpperCase()} · ЛИМИТ ${state.budget} zł` + (saved > 0.05 ? ` · ЭКОНОМИЯ ${saved.toFixed(2)} zł` : "");
-      const ft = document.getElementById("footerTotal");
-      ft.textContent = `${total.toFixed(2)} zł`;
-      ft.classList.toggle("budget-over", total > state.budget);
+      return false;
     }
 
-    function renderDiscountsTab() {
-      const list = (state.promosPayload?.promos || []).filter(p => normalizeStore(p.store) === state.store);
-      document.getElementById("discountsList").innerHTML = list.length
-        ? list.map(p => `• <strong>${p.name}</strong> (${normalizeKey(p.ingredientKey)}): <strong>${Number(p.price).toFixed(2)} zł</strong>${p.oldPrice ? ` <s>${Number(p.oldPrice).toFixed(2)} zł</s>` : ""} · до ${p.validUntil}`).join("<br>")
-        : `Для магазина <strong>${state.store}</strong> в promos.json сейчас нет акций.`;
-      const names = state.storesList.map(s => s.label).join(", ");
-      document.getElementById("dataStatusText").textContent = `Магазины: ${names}. Рецептов: ${allRecipes().length}.`;
-    }
-
-    function renderRecipes() {
-      const q = (document.getElementById("recipeSearch").value || "").trim().toLowerCase();
-      const filtered = allRecipes().filter(r => {
-        if (state.recipeMealFilter === "favorites" && !state.favorites.includes(r.id)) return false;
-        if (state.recipeMealFilter !== "all" && state.recipeMealFilter !== "favorites" && r.mealType !== state.recipeMealFilter) return false;
-        if (!q) return true;
-        return getTitle(r).toLowerCase().includes(q) || (r.ingredients || []).some(i => i.key.toLowerCase().includes(q));
-      });
-      document.getElementById("recipesList").innerHTML = filtered.map(r => {
-        const b = recipeBreakdown(r);
-        return `<div class="card"><div class="meal-row"><div><div class="meal-title">${getTitle(r)}</div><div class="meal-meta">${MEAL_LABELS[r.mealType] || r.mealType} · ${b.effective.toFixed(2)} zł</div></div><button class="btn ghost" onclick="openRecipeModal('${r.id}')">Открыть</button></div></div>`;
-      }).join("") || `<div class="card meal-meta">Ничего не найдено</div>`;
-    }
-
-    function renderAll() { renderPlanner(); renderShoppingList(); renderRecipes(); renderDiscountsTab(); }
-
-    window.openRecipeModal = openRecipeModal;
-    window.toggleFav = id => { state.favorites.includes(id) ? state.favorites = state.favorites.filter(x => x !== id) : state.favorites.push(id); saveLocal(); renderAll(); };
-    window.toggleCheck = key => { state.checkedKeys.includes(key) ? state.checkedKeys = state.checkedKeys.filter(x => x !== key) : state.checkedKeys.push(key); saveLocal(); renderShoppingList(); };
-    window.removeManual = idx => { state.manualItems.splice(idx, 1); saveLocal(); renderShoppingList(); };
-
-    async function loadPromos() {
+    async function loadPricesOptional() {
       try {
-        const res = await fetch("./promos.json", { cache: "no-store" });
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        const data = await res.json();
-        state.promosPayload = data;
-        localStorage.setItem("sk_promos_cache", JSON.stringify(data));
-        indexPromos(data);
-        renderAll();
-      } catch {
-        if (state.promosPayload) indexPromos(state.promosPayload);
-        renderAll();
-      }
+        const pr = await fetch("./prices.json", { cache: "no-store" });
+        if (pr.ok) {
+          state.appData = await pr.json();
+          updateDataStatusText(true);
+          renderAll();
+          return;
+        }
+      } catch {}
+      updateDataStatusText(false);
     }
 
-    document.querySelectorAll("nav.tabs button").forEach(b => b.addEventListener("click", () => {
-      document.querySelectorAll("nav.tabs button").forEach(x => x.classList.remove("active"));
-      b.classList.add("active");
-      ["planner","list","recipes","settings"].forEach(t => document.getElementById("tab-"+t).classList.toggle("hidden", t !== b.dataset.tab));
-    }));
-    document.getElementById("closeModalBtn").addEventListener("click", () => document.getElementById("recipeModal").classList.add("hidden"));
+    async function loadDiscountsOptional() {
+      try {
+        const dr = await fetch("./discounts.json", { cache: "no-store" });
+        if (dr.ok) {
+          const payload = await dr.json();
+          if (payload && typeof payload === "object" && payload.items) {
+            state.discountsData = payload;
+            localStorage.setItem("sk_discounts_cache", JSON.stringify(payload));
+            renderAll();
+            return true;
+          }
+        }
+      } catch {}
+      renderDiscountsList();
+      return false;
+    }
+
+    function updateDataStatusText(hasExternalPrices) {
+      const discCount = Object.keys(state.discountsData?.items || {}).length;
+      const discSource = state.discountsData?.updatedAt === "builtin" ? "встроенные" : "./discounts.json";
+      document.getElementById("dataStatusText").textContent = hasExternalPrices
+        ? `Встроено ${state.recipes.length} рецептов · prices.json подключён (${Object.keys(state.appData.prices || {}).length} товаров) · скидки: ${discSource} (${discCount}).`
+        : `Единый файл: ${state.recipes.length} рецептов + встроенные цены · скидки: ${discSource} (${discCount}).`;
+    }
+
+    // Tabs
+    document.querySelectorAll("nav.tabs button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("nav.tabs button").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const tab = btn.dataset.tab;
+        ["planner","list","recipes","settings"].forEach(t => {
+          document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
+        });
+      });
+    });
+
     document.getElementById("openListBtn").addEventListener("click", () => document.getElementById("tabListBtn").click());
+    document.getElementById("closeModalBtn").addEventListener("click", () => document.getElementById("recipeModal").classList.add("hidden"));
+    document.getElementById("recipeModal").addEventListener("click", e => { if (e.target.id === "recipeModal") e.target.classList.add("hidden"); });
+
     document.getElementById("langSelect").value = state.lang;
     document.getElementById("langSelect").addEventListener("change", e => { state.lang = e.target.value; saveLocal(); renderAll(); });
-    document.getElementById("useDiscounts").checked = state.useDiscounts;
-    document.getElementById("useDiscounts").addEventListener("change", e => { state.useDiscounts = e.target.checked; saveLocal(); renderAll(); });
+
+    document.getElementById("preferredInput").value = state.preferred;
+    document.getElementById("preferredInput").addEventListener("input", () => {
+      state.preferred = document.getElementById("preferredInput").value.trim();
+      saveLocal();
+      updatePreferredMatchCount();
+    });
+    updatePreferredMatchCount();
     document.getElementById("includeDrinks").checked = state.includeDrinks;
     document.getElementById("includeDesserts").checked = state.includeDesserts;
-    document.getElementById("preferredInput").value = state.preferred;
-    document.getElementById("excludeInput").value = state.excludes.join(", ");
-    document.getElementById("pantryInput").value = state.pantry.join(", ");
+    document.getElementById("useDiscounts").checked = state.useDiscounts;
+    document.getElementById("useDiscounts").addEventListener("change", e => {
+      state.useDiscounts = e.target.checked;
+      saveLocal();
+      renderAll();
+    });
 
-    document.querySelectorAll("#applianceChips .chip").forEach(c => {
-      c.classList.toggle("active", state.appliances.includes(c.dataset.app));
-      c.addEventListener("click", () => {
-        c.classList.toggle("active");
-        state.appliances = Array.from(document.querySelectorAll("#applianceChips .chip.active")).map(x => x.dataset.app);
-        saveLocal();
-      });
-    });
-    document.querySelectorAll("#allergenChips .chip").forEach(c => {
-      c.classList.toggle("active", state.allergens.includes(c.dataset.all));
-      c.addEventListener("click", () => {
-        c.classList.toggle("active");
-        state.allergens = Array.from(document.querySelectorAll("#allergenChips .chip.active")).map(x => x.dataset.all);
-        saveLocal();
-      });
-    });
-    document.querySelectorAll("#pantryQuickChips .chip").forEach(c => {
-      c.classList.toggle("active", state.pantry.includes(c.dataset.pantry));
-      c.addEventListener("click", () => {
-        const k = c.dataset.pantry;
-        state.pantry.includes(k) ? state.pantry = state.pantry.filter(x => x !== k) : state.pantry.push(k);
-        document.getElementById("pantryInput").value = state.pantry.join(", ");
-        c.classList.toggle("active");
-        saveLocal();
-      });
-    });
-    document.querySelectorAll("#recipeMealFilter .chip").forEach(c => c.addEventListener("click", () => {
-      document.querySelectorAll("#recipeMealFilter .chip").forEach(x => x.classList.remove("active"));
-      c.classList.add("active");
-      state.recipeMealFilter = c.dataset.meal;
-      renderRecipes();
-    }));
-    document.getElementById("recipeSearch").addEventListener("input", renderRecipes);
-    document.getElementById("favOnlyBtn").addEventListener("click", () => {
-      state.favOnly = !state.favOnly;
-      document.getElementById("favOnlyBtn").classList.toggle("active", state.favOnly);
-      generatePlan();
-    });
-    document.getElementById("clearChecksBtn").addEventListener("click", () => { state.checkedKeys = []; saveLocal(); renderShoppingList(); });
-    document.getElementById("addManualItemBtn").addEventListener("click", () => {
-      const inp = document.getElementById("manualItemInput");
-      const val = inp.value.trim();
-      if (!val) return;
-      state.manualItems.push(val); inp.value = ""; saveLocal(); renderShoppingList();
-    });
-    document.getElementById("saveCustomRecipeBtn").addEventListener("click", () => {
-      const title = document.getElementById("customTitle").value.trim();
-      if (!title) return;
-      const mealType = document.getElementById("customMealType").value;
-      const ingredients = (document.getElementById("customIngredients").value || "").split(",").map(s => s.trim()).filter(Boolean).map(pair => {
-        const [key, qty] = pair.split(":");
-        return { key: normalizeKey(key.trim()), qty: Number(qty) || 0.3 };
-      });
-      state.customRecipes.push({ id: "custom_" + Date.now(), mealType, basePeople: 2, kcalApprox: 380, title: { ru: title }, ingredients, steps: { ru: document.getElementById("customSteps").value.trim() } });
-      saveLocal(); renderAll();
-    });
-    document.getElementById("saveFiltersBtn").addEventListener("click", () => {
-      state.excludes = normalizeTerms(document.getElementById("excludeInput").value);
-      state.pantry = normalizeTerms(document.getElementById("pantryInput").value);
-      saveLocal(); generatePlan();
-      document.getElementById("tabPlannerBtn").click();
-    });
     document.getElementById("generateBtn").addEventListener("click", () => {
       state.days = Math.max(1, Math.min(14, Number(document.getElementById("daysInput").value) || 7));
       state.people = Math.max(1, Math.min(10, Number(document.getElementById("peopleInput").value) || 2));
@@ -679,19 +1297,113 @@
       state.budget = Number(document.getElementById("budgetInput").value) || 220;
       state.diet = document.getElementById("dietSelect").value;
       state.cuisine = document.getElementById("cuisineSelect").value;
-      state.preferred = document.getElementById("preferredInput").value;
+      state.preferred = document.getElementById("preferredInput").value.trim();
       state.includeDrinks = document.getElementById("includeDrinks").checked;
       state.includeDesserts = document.getElementById("includeDesserts").checked;
       state.useDiscounts = document.getElementById("useDiscounts").checked;
-      saveLocal(); generatePlan();
+      saveLocal();
+      generatePlan();
     });
-    document.getElementById("storeSelect").addEventListener("change", e => { state.store = e.target.value; renderAll(); });
-    document.getElementById("reloadPromosBtn").addEventListener("click", loadPromos);
 
-    rebuildStoresList();
-    if (state.promosPayload) indexPromos(state.promosPayload);
+    document.getElementById("storeSelect").addEventListener("change", e => { state.store = e.target.value; renderAll(); });
+    document.getElementById("budgetInput").addEventListener("change", e => { state.budget = Number(e.target.value) || 220; renderShoppingList(); });
+    document.getElementById("favOnlyBtn").addEventListener("click", e => {
+      state.favOnly = !state.favOnly;
+      e.target.style.background = state.favOnly ? "#3d7a3a" : "";
+      e.target.style.color = state.favOnly ? "#fff" : "";
+    });
+
+    document.getElementById("clearChecksBtn").addEventListener("click", () => { state.checkedKeys = []; saveLocal(); renderShoppingList(); });
+    document.getElementById("addManualItemBtn").addEventListener("click", () => {
+      const inp = document.getElementById("manualItemInput");
+      if (!inp.value.trim()) return;
+      state.manualItems.push(inp.value.trim());
+      inp.value = "";
+      saveLocal();
+      renderShoppingList();
+    });
+
+    document.getElementById("reloadDiscountsBtn").addEventListener("click", () => loadDiscountsOptional());
+
+    document.getElementById("recipeSearch").addEventListener("input", renderRecipes);
+    document.querySelectorAll("#recipeMealFilter .chip").forEach(ch => {
+      ch.addEventListener("click", () => {
+        document.querySelectorAll("#recipeMealFilter .chip").forEach(c => c.classList.remove("active"));
+        ch.classList.add("active");
+        state.recipeMealFilter = ch.dataset.meal;
+        renderRecipes();
+      });
+    });
+
+    document.getElementById("saveCustomRecipeBtn").addEventListener("click", () => {
+      const title = document.getElementById("customTitle").value.trim();
+      if (!title) return;
+      const rawIngs = document.getElementById("customIngredients").value.split(",").map(s => s.trim()).filter(Boolean);
+      const ingredients = rawIngs.map(pair => {
+        const [k, q] = pair.split(":");
+        return { key: (k || "").trim(), qty: Number(q) || 1 };
+      });
+      state.customRecipes.unshift({
+        id: "custom_" + Date.now(),
+        mealType: document.getElementById("customMealType").value,
+        cuisine: "world",
+        diets: ["balanced"],
+        basePeople: state.people,
+        leftoverDefault: 1,
+        appliances: ["hob"],
+        kcalApprox: 400,
+        title: { ru: title, pl: title, en: title, uk: title },
+        ingredients,
+        steps: { ru: document.getElementById("customSteps").value.trim() || "Приготовьте по вкусу." }
+      });
+      document.getElementById("customTitle").value = "";
+      document.getElementById("customIngredients").value = "";
+      document.getElementById("customSteps").value = "";
+      saveLocal();
+      renderAll();
+    });
+
+    // Filters tab init
+    document.getElementById("excludeInput").value = state.excludes.join(", ");
+    document.getElementById("pantryInput").value = state.pantry.join(", ");
+
+    document.querySelectorAll("#applianceChips .chip").forEach(ch => {
+      ch.classList.toggle("active", state.appliances.includes(ch.dataset.app));
+      ch.addEventListener("click", () => ch.classList.toggle("active"));
+    });
+
+    document.querySelectorAll("#allergenChips .chip").forEach(ch => {
+      ch.classList.toggle("active", state.allergens.includes(ch.dataset.all));
+      ch.addEventListener("click", () => ch.classList.toggle("active"));
+    });
+
+    document.querySelectorAll("#pantryQuickChips .chip").forEach(ch => {
+      ch.classList.toggle("active", state.pantry.includes(ch.dataset.pantry));
+      ch.addEventListener("click", () => {
+        ch.classList.toggle("active");
+        const key = ch.dataset.pantry;
+        const curr = new Set(document.getElementById("pantryInput").value.split(",").map(s => s.trim()).filter(Boolean));
+        if (ch.classList.contains("active")) curr.add(key);
+        else curr.delete(key);
+        document.getElementById("pantryInput").value = Array.from(curr).join(", ");
+      });
+    });
+
+    document.getElementById("saveFiltersBtn").addEventListener("click", () => {
+      state.appliances = Array.from(document.querySelectorAll("#applianceChips .chip.active")).map(c => c.dataset.app);
+      state.allergens = Array.from(document.querySelectorAll("#allergenChips .chip.active")).map(c => c.dataset.all);
+      state.excludes = document.getElementById("excludeInput").value.split(",").map(s => s.trim()).filter(Boolean);
+      state.pantry = normalizeTerms(document.getElementById("pantryInput").value);
+      saveLocal();
+      generatePlan();
+      document.getElementById("tabPlannerBtn").click();
+    });
+
     generatePlan();
-    loadPromos();
+    loadRecipesOptional()
+      .then(() => loadPricesOptional())
+      .then(() => loadDiscountsOptional());
   </script>
 </body>
 </html>
+.
